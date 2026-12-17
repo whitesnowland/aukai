@@ -110,7 +110,7 @@ flowchart LR
 
 ---
 
-### TASK-03 — Suíte de verificação automatizada do runtime Docker (`tests/verify-docker.sh`)
+### TASK-03 — Suíte de verificação automatizada do runtime de container (`tests/verify-container.sh`)
 
 - **Subtask ID:** `TASK-03`
 - **Layer:** `Tests`
@@ -119,7 +119,7 @@ flowchart LR
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04`, `BR-05`, `BR-06`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4` em `docs/specs/docker-runtime.md`
 
 **Technical Design:**
-- Criar `tests/verify-docker.sh` (POSIX `sh` executável, `trap cleanup`, zero dependências externas obrigatórias) cobrindo:
+- Criar `tests/verify-container.sh` (POSIX `sh` executável, `trap cleanup`, zero dependências externas obrigatórias) cobrindo:
   1. **Validações estáticas e de contrato:** existência de `Dockerfile`, `.dockerignore`, `docker-compose.yml`, `docker/entrypoint.sh` (`+x` e `sh -n`); ausência de `ports:` em `docker-compose.yml` (`BR-01`); presença de volume nomeado `aukai-data`; `USER aukai` no `Dockerfile` (`BR-06`); ausência de referências ao Antigravity SDK.
   2. **Testes funcionais do `docker/entrypoint.sh` em workspaces temporários (`/tmp`):**
      - `Scenario 1`: volume vazio → provisiona `AGENTS.md`, `soul.md` (`status: skeleton`), `memory.md` (`status: skeleton`) e `memory/`.
@@ -128,7 +128,7 @@ flowchart LR
   3. **Validação condicional com Docker Engine (se `docker` estiver instalado):** `docker compose config --quiet` (com aviso informativo se Docker não estiver instalado no host de teste).
 
 **Definition of Done (DoD):**
-- [x] `tests/verify-docker.sh` criado com permissão de execução (`chmod +x`) e validado com `sh -n`.
+- [x] `tests/verify-container.sh` criado com permissão de execução (`chmod +x`) e validado com `sh -n`.
 - [x] Todos os testes de contrato e do entrypoint passam com exit code `0` e limpam arquivos temporários ao final.
 
 **Review Notes:**
@@ -168,7 +168,7 @@ flowchart LR
 
 ```bash
 ./tests/verify-assistant.sh
-./tests/verify-docker.sh
+./tests/verify-container.sh
 ```
 
 ### Verificação Manual com Docker Engine (Local ou VPS)
