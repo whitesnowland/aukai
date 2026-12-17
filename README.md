@@ -64,3 +64,40 @@ Para atualizar `AGENTS.md` com melhorias futuras do Aukai preservando sua person
 ```bash
 ./scripts/init-assistant.sh --update-rules ~/meu-assistente
 ```
+
+---
+
+## Executando com Docker (Local ou VPS)
+
+Você também pode rodar o Aukai em container via terminal (sem portas web expostas), com persistência garantida em um volume nomeado do Docker (`aukai-data`):
+
+### 1. Build da imagem
+
+```bash
+docker compose build
+```
+
+### 2. Autenticação inicial do Antigravity CLI
+
+```bash
+docker compose run --rm aukai agy login
+```
+
+### 3. Iniciar o assistente no terminal
+
+```bash
+docker compose run --rm aukai
+```
+
+Na primeira execução com volume vazio, o entrypoint cria automaticamente `AGENTS.md`, `soul.md`, `memory.md` e `memory/` dentro do volume `aukai-data`. Nas execuções seguintes (ou após recriar o container), `soul.md` e `memory/` permanecem preservados e `AGENTS.md` é atualizado automaticamente com a versão da imagem.
+
+### 4. Atualizar imagem ou fazer backup do volume
+
+```bash
+# Atualizar a imagem preservando persona e memórias no volume aukai-data
+docker compose build --no-cache
+
+# Backup dos arquivos do assistente para o diretório atual
+docker run --rm -v aukai-data:/home/aukai:ro -v "$PWD":/backup debian:bookworm-slim \
+  tar czf /backup/aukai-backup.tar.gz -C /home/aukai assistant
+```

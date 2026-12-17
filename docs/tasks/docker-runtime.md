@@ -2,7 +2,7 @@
 
 - **Slug:** `docker-runtime`
 - **Spec:** `docs/specs/docker-runtime.md`
-- **Status:** `working`
+- **Status:** `implemented`
 - **Date:** `2026-12-17`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -140,7 +140,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-04`
 - **Layer:** `Docs`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-03`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04` em `docs/specs/docker-runtime.md`
 
@@ -154,8 +154,8 @@ flowchart LR
 - Atualizar `CHANGELOG.md` adicionando a seção `## [0.2.0] - 2026-12-17` seguindo Keep a Changelog (`docs/versioning.md`) referenciando `docker-runtime` e `BR-01`–`BR-06`.
 
 **Definition of Done (DoD):**
-- [ ] `README.md` atualizado com instruções claras de uso com Docker (mantendo o estilo enxuto aprovado).
-- [ ] `CHANGELOG.md` atualizado com a entrada `0.2.0` referenciando `docker-runtime` e as regras entregues.
+- [x] `README.md` atualizado com instruções claras de uso com Docker (mantendo o estilo enxuto aprovado).
+- [x] `CHANGELOG.md` atualizado com a entrada `0.2.0` referenciando `docker-runtime` e as regras entregues.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
