@@ -4,6 +4,14 @@ Todas as mudanças relevantes deste projeto serão documentadas neste arquivo.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e este projeto adota [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [0.2.0] - 2026-12-17
+
+### Added
+- Runtime em container Docker (`Dockerfile`, `.dockerignore` e `docker-compose.yml`) com usuário não-root `aukai`, Antigravity CLI (`agy`) pré-instalado em `/usr/local/bin`, zero portas de rede expostas e volume nomeado único `aukai-data` (`docker-runtime`: `BR-01`, `BR-02`, `BR-03`, `BR-06`).
+- Entrypoint de inicialização `docker/entrypoint.sh` com validação de permissão/integridade do volume, bootstrap automático em volume vazio e atualização automática de `AGENTS.md` preservando `soul.md`, `memory.md` e `memory/` (`docker-runtime`: `BR-02`, `BR-03`, `BR-04`, `BR-05`).
+- Suíte automatizada de verificação `tests/verify-container.sh` validando contrato estático, cenários de entrypoint e execução real em container/volume nomeado (`docker-runtime`: `BR-01`–`BR-06`).
+- Guia de execução com Docker (build, login, uso diário via terminal, atualização e backup) no `README.md` (`docker-runtime`: `BR-01`, `BR-02`, `BR-03`, `BR-04`).
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

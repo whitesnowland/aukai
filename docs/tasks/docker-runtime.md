@@ -2,7 +2,7 @@
 
 - **Slug:** `docker-runtime`
 - **Spec:** `docs/specs/docker-runtime.md`
-- **Status:** `pending`
+- **Status:** `verified`
 - **Date:** `2026-12-17`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -54,7 +54,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-01`
 - **Layer:** `Infra`
-- **Status:** `pending`
+- **Status:** `verified`
 - **Depends On:** `None`
 - **Spec Reference:** `BR-02`, `BR-03`, `BR-04`, `BR-05`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4` em `docs/specs/docker-runtime.md`
 
@@ -70,10 +70,10 @@ flowchart LR
   5. Alterar o diretório de trabalho para `$AUKAI_DATA_DIR` e executar `exec "$@"` (se nenhum argumento for passado, executar `exec agy`).
 
 **Definition of Done (DoD):**
-- [ ] `docker/entrypoint.sh` criado com permissão de execução (`chmod +x`) e validado com `sh -n`.
-- [ ] Provisiona estrutura canônica completa em diretório vazio.
-- [ ] Atualiza `AGENTS.md` automaticamente preservando `soul.md`, `memory.md` e arquivos em `memory/`.
-- [ ] Falha com mensagem clara e exit code != 0 em diretório somente leitura ou conflito de arquivo em `memory/`.
+- [x] `docker/entrypoint.sh` criado com permissão de execução (`chmod +x`) e validado com `sh -n`.
+- [x] Provisiona estrutura canônica completa em diretório vazio.
+- [x] Atualiza `AGENTS.md` automaticamente preservando `soul.md`, `memory.md` e arquivos em `memory/`.
+- [x] Falha com mensagem clara e exit code != 0 em diretório somente leitura ou conflito de arquivo em `memory/`.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
@@ -84,7 +84,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-02`
 - **Layer:** `Infra`
-- **Status:** `pending`
+- **Status:** `verified`
 - **Depends On:** `TASK-01`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04`, `BR-06`, `Scenario 1`, `Scenario 2`, `Scenario 3` em `docs/specs/docker-runtime.md`
 
@@ -101,25 +101,25 @@ flowchart LR
   - Volume nomeado único `aukai-data:/home/aukai` declarado em `volumes:`.
 
 **Definition of Done (DoD):**
-- [ ] `.dockerignore`, `Dockerfile` e `docker-compose.yml` criados na raiz do repositório.
-- [ ] `Dockerfile` configura usuário não-root `aukai`, instala `agy` fora de `/home/aukai` e usa `aukai-entrypoint.sh`.
-- [ ] `docker-compose.yml` declara apenas o volume nomeado `aukai-data` e não expõe nenhuma porta de rede.
+- [x] `.dockerignore`, `Dockerfile` e `docker-compose.yml` criados na raiz do repositório.
+- [x] `Dockerfile` configura usuário não-root `aukai`, instala `agy` fora de `/home/aukai` e usa `aukai-entrypoint.sh`.
+- [x] `docker-compose.yml` declara apenas o volume nomeado `aukai-data` e não expõe nenhuma porta de rede.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
 
 ---
 
-### TASK-03 — Suíte de verificação automatizada do runtime Docker (`tests/verify-docker.sh`)
+### TASK-03 — Suíte de verificação automatizada do runtime de container (`tests/verify-container.sh`)
 
 - **Subtask ID:** `TASK-03`
 - **Layer:** `Tests`
-- **Status:** `pending`
+- **Status:** `verified`
 - **Depends On:** `TASK-02`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04`, `BR-05`, `BR-06`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4` em `docs/specs/docker-runtime.md`
 
 **Technical Design:**
-- Criar `tests/verify-docker.sh` (POSIX `sh` executável, `trap cleanup`, zero dependências externas obrigatórias) cobrindo:
+- Criar `tests/verify-container.sh` (POSIX `sh` executável, `trap cleanup`, zero dependências externas obrigatórias) cobrindo:
   1. **Validações estáticas e de contrato:** existência de `Dockerfile`, `.dockerignore`, `docker-compose.yml`, `docker/entrypoint.sh` (`+x` e `sh -n`); ausência de `ports:` em `docker-compose.yml` (`BR-01`); presença de volume nomeado `aukai-data`; `USER aukai` no `Dockerfile` (`BR-06`); ausência de referências ao Antigravity SDK.
   2. **Testes funcionais do `docker/entrypoint.sh` em workspaces temporários (`/tmp`):**
      - `Scenario 1`: volume vazio → provisiona `AGENTS.md`, `soul.md` (`status: skeleton`), `memory.md` (`status: skeleton`) e `memory/`.
@@ -128,8 +128,8 @@ flowchart LR
   3. **Validação condicional com Docker Engine (se `docker` estiver instalado):** `docker compose config --quiet` (com aviso informativo se Docker não estiver instalado no host de teste).
 
 **Definition of Done (DoD):**
-- [ ] `tests/verify-docker.sh` criado com permissão de execução (`chmod +x`) e validado com `sh -n`.
-- [ ] Todos os testes de contrato e do entrypoint passam com exit code `0` e limpam arquivos temporários ao final.
+- [x] `tests/verify-container.sh` criado com permissão de execução (`chmod +x`) e validado com `sh -n`.
+- [x] Todos os testes de contrato e do entrypoint passam com exit code `0` e limpam arquivos temporários ao final.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
@@ -140,7 +140,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-04`
 - **Layer:** `Docs`
-- **Status:** `pending`
+- **Status:** `verified`
 - **Depends On:** `TASK-03`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04` em `docs/specs/docker-runtime.md`
 
@@ -154,8 +154,8 @@ flowchart LR
 - Atualizar `CHANGELOG.md` adicionando a seção `## [0.2.0] - 2026-12-17` seguindo Keep a Changelog (`docs/versioning.md`) referenciando `docker-runtime` e `BR-01`–`BR-06`.
 
 **Definition of Done (DoD):**
-- [ ] `README.md` atualizado com instruções claras de uso com Docker (mantendo o estilo enxuto aprovado).
-- [ ] `CHANGELOG.md` atualizado com a entrada `0.2.0` referenciando `docker-runtime` e as regras entregues.
+- [x] `README.md` atualizado com instruções claras de uso com Docker (mantendo o estilo enxuto aprovado).
+- [x] `CHANGELOG.md` atualizado com a entrada `0.2.0` referenciando `docker-runtime` e as regras entregues.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
@@ -168,7 +168,7 @@ flowchart LR
 
 ```bash
 ./tests/verify-assistant.sh
-./tests/verify-docker.sh
+./tests/verify-container.sh
 ```
 
 ### Verificação Manual com Docker Engine (Local ou VPS)
@@ -189,8 +189,8 @@ docker compose run --rm aukai
 
 > Auditoria independente inspecionando código, camadas, testes e cenários BDD. Subtasks mudam para `verified` na aprovação; a spec transiciona para `done` na aprovação (ou `rejected` na falha).
 
-- [ ] Todos os cenários BDD em `docs/specs/docker-runtime.md` passaram.
-- [ ] Nenhum comportamento não intencional ou violação da spec foi introduzido.
-- [ ] Plano de verificação executado e aprovado.
-- [ ] `CHANGELOG.md` e documentação relevante atualizados.
-- **Auditor Notes:**
+- [x] Todos os cenários BDD em `docs/specs/docker-runtime.md` passaram.
+- [x] Nenhum comportamento não intencional ou violação da spec foi introduzido.
+- [x] Plano de verificação executado e aprovado.
+- [x] `CHANGELOG.md` e documentação relevante atualizados.
+- **Auditor Notes:** Auditoria independente concluída com status **APPROVED** em `2026-12-17` na branch `feat/docker-runtime`. `./tests/verify-assistant.sh` (`34/34` PASS) e `./tests/verify-container.sh` (`27/27` PASS, incluindo `Scenario 1`–`Scenario 4` em container Docker real) passaram integralmente. Validação ao vivo ponta a ponta realizada em volume nomeado temporário (`aukai-validator-vol`, removido ao final): `agy login --no-browser` autenticou com sucesso dentro do container sem gravar credenciais em `/home/aukai/assistant/`; onboarding em volume vazio perguntou apenas o nome e gravou `soul.md` (`name: "Kael"`, `status: initialized`) e `memory.md` (`status: initialized`); gravação explícita de memória criou `memory/compromissos.md` e indexou em `memory.md`; novo container recriado no mesmo volume (sem `--continue`) retomou autenticação, persona (`Kael`) e memória (`Reunião de arquitetura — 18/12/2026 às 10:00`) sem re-login nem re-onboarding. Histórico `main..HEAD` limpo sem incluir rascunhos untracked. Todas as subtasks (`TASK-01`–`TASK-04`) aprovadas como `verified`.
