@@ -2,7 +2,7 @@
 
 - **Slug:** `personal-assistant-core`
 - **Spec:** `docs/specs/personal-assistant-core.md`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Date:** `2026-12-17`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -60,7 +60,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-01`
 - **Layer:** `Infra`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `None`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-07`, `Scenario 1`, `Scenario 6` em `docs/specs/personal-assistant-core.md`
 
@@ -87,7 +87,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-02`
 - **Layer:** `Model`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-01`
 - **Spec Reference:** `BR-02`, `BR-03`, `BR-04`, `BR-05`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 5` em `docs/specs/personal-assistant-core.md`
 
@@ -113,7 +113,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-03`
 - **Layer:** `Service`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-02`
 - **Spec Reference:** `BR-01`, `BR-03`, `BR-04`, `BR-05`, `BR-06`, `BR-07`, `BR-08`, `BR-09`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4`, `Scenario 5`, `Scenario 6`, `Scenario 7`, `Scenario 8` em `docs/specs/personal-assistant-core.md`
 
@@ -143,7 +143,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-04`
 - **Layer:** `Tests`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-03`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-05`, `BR-07`, `BR-08`, `BR-09`, `Scenario 1`, `Scenario 6`, `Scenario 8` em `docs/specs/personal-assistant-core.md`
 
@@ -169,7 +169,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-05`
 - **Layer:** `Docs`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-04`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-07` em `docs/specs/personal-assistant-core.md`
 
@@ -190,7 +190,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-06`
 - **Layer:** `Tests`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-04`
 - **Spec Reference:** `BR-01`, `BR-03`, `BR-04`, `BR-05`, `BR-06`, `BR-07`, `BR-08`, `BR-09`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4`, `Scenario 5`, `Scenario 6`, `Scenario 7`, `Scenario 8` em `docs/specs/personal-assistant-core.md`
 
@@ -241,8 +241,8 @@ flowchart LR
 
 > Auditoria independente inspecionando código, camadas, testes e cenários BDD. Subtasks mudam para `verified` na aprovação; a spec transiciona para `done` na aprovação (ou `rejected` na falha).
 
-- [ ] Todos os cenários BDD em `docs/specs/personal-assistant-core.md` passaram.
-- [ ] Nenhum comportamento não intencional ou violação da spec foi introduzido.
-- [ ] Plano de verificação executado e aprovado.
-- [ ] `CHANGELOG.md` e documentação relevante atualizados.
-- **Auditor Notes:**
+- [x] Todos os cenários BDD em `docs/specs/personal-assistant-core.md` passaram.
+- [x] Nenhum comportamento não intencional ou violação da spec foi introduzido.
+- [x] Plano de verificação executado e aprovado.
+- [x] `CHANGELOG.md` e documentação relevante atualizados.
+- **Auditor Notes:** Auditoria independente (Princípio dos Quatro Olhos) concluída em `2026-12-17` sobre `feat/personal-assistant-core` (`ccb52bc`): **APPROVED**. Todas as subtasks (`TASK-01` a `TASK-06`) foram validadas contra `docs/specs/personal-assistant-core.md` (`BR-01`–`BR-09`, `Scenario 1`–`8`), `docs/coding-style.md` e `docs/versioning.md`, com zero uso do Antigravity SDK, `assistant/AGENTS.md` em 4.975 bytes (`<= 24.000`), `README.md` e `CHANGELOG.md` conformes e drafts externos isolados do histórico. Execução integral do Plano de Verificação aprovada de ponta a ponta: `./tests/verify-assistant.sh` (`34/34` passou) e `./tests/behavior/run-all.sh` (`8/8` cenários aprovados via `agy` CLI em `4m16s`, com `VERDICT: PASS` do Agente Avaliador nos cenários teatrais `03`, `04` e `08`).
