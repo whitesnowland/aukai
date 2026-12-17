@@ -84,7 +84,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-02`
 - **Layer:** `Infra`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-01`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04`, `BR-06`, `Scenario 1`, `Scenario 2`, `Scenario 3` em `docs/specs/docker-runtime.md`
 
@@ -101,9 +101,9 @@ flowchart LR
   - Volume nomeado único `aukai-data:/home/aukai` declarado em `volumes:`.
 
 **Definition of Done (DoD):**
-- [ ] `.dockerignore`, `Dockerfile` e `docker-compose.yml` criados na raiz do repositório.
-- [ ] `Dockerfile` configura usuário não-root `aukai`, instala `agy` fora de `/home/aukai` e usa `aukai-entrypoint.sh`.
-- [ ] `docker-compose.yml` declara apenas o volume nomeado `aukai-data` e não expõe nenhuma porta de rede.
+- [x] `.dockerignore`, `Dockerfile` e `docker-compose.yml` criados na raiz do repositório.
+- [x] `Dockerfile` configura usuário não-root `aukai`, instala `agy` fora de `/home/aukai` e usa `aukai-entrypoint.sh`.
+- [x] `docker-compose.yml` declara apenas o volume nomeado `aukai-data` e não expõe nenhuma porta de rede.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*

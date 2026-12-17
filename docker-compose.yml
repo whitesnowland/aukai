@@ -1,0 +1,11 @@
+services:
+  aukai:
+    build: .
+    image: aukai:latest
+    stdin_open: true
+    tty: true
+    volumes:
+      - aukai-data:/home/aukai
+
+volumes:
+  aukai-data:
