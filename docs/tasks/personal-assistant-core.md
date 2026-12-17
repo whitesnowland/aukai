@@ -34,6 +34,7 @@ block-beta
 columns 1
 
 docs["Docs — TASK-05: README de uso e CHANGELOG (Depends on: TASK-04)"]
+tests2["Tests — TASK-06: Suíte comportamental simulada via agy CLI (Depends on: TASK-04)"]
 tests["Tests — TASK-04: Suíte automatizada de contrato e estrutura (Depends on: TASK-03)"]
 service["Service — TASK-03: Wrap comportamental em AGENTS.md (Depends on: TASK-02)"]
 model["Model — TASK-02: Esqueletos canônicos soul.md e memory.md (Depends on: TASK-01)"]
@@ -50,6 +51,7 @@ flowchart LR
     T2 --> T3["TASK-03 (Service)"]
     T3 --> T4["TASK-04 (Tests)"]
     T4 --> T5["TASK-05 (Docs)"]
+    T4 --> T6["TASK-06 (Tests)"]
 ```
 
 ## 4. Subtasks
@@ -184,12 +186,42 @@ flowchart LR
 
 ---
 
+### TASK-06 — Suíte de testes comportamentais em ambiente simulado (`tests/behavior/`)
+
+- **Subtask ID:** `TASK-06`
+- **Layer:** `Tests`
+- **Status:** `implemented`
+- **Depends On:** `TASK-04`
+- **Spec Reference:** `BR-01`, `BR-03`, `BR-04`, `BR-05`, `BR-06`, `BR-07`, `BR-08`, `BR-09`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4`, `Scenario 5`, `Scenario 6`, `Scenario 7`, `Scenario 8` em `docs/specs/personal-assistant-core.md`
+
+**Technical Design:**
+- Estruturar uma suíte legível e modular em `tests/behavior/`:
+  - `tests/behavior/README.md`: índice da suíte documentando os cenários diretos e as **avaliações teatrais agênticas (3 agentes)**, incluindo o papel do **Agente Avaliador** na etapa de `Verification`.
+  - `tests/behavior/run-all.sh`: runner que executa todos os cenários ou um subconjunto filtrado (com suporte a `AUKAI_TEST_MODEL`, `AUKAI_TEST_EFFORT` e `AUKAI_TEST_TIMEOUT`).
+  - `tests/behavior/lib/harness.sh`: helpers reutilizáveis para provisionamento de workspaces temporários via `scripts/init-assistant.sh`, seed de estado `initialized`, execução de turnos reais via `agy --print --mode accept-edits`, orquestração teatral (**Agente Testador**, **Agente Testado** e **Agente Avaliador** com diagnóstico estruturado `VERDICT`/`DIAGNOSTIC`/`EVIDENCE`), asserções legíveis e limpeza automática (`trap`).
+  - `tests/behavior/scenarios/01-*.sh` a `08-*.sh`: um arquivo legível no formato `Given / When / Then` para cada um dos 8 cenários BDD de `docs/specs/personal-assistant-core.md`, sendo os cenários `03`, `04` e `08` avaliações teatrais agênticas com os 3 agentes.
+
+**Definition of Done (DoD):**
+- [x] Estrutura modular `tests/behavior/{run-all.sh,lib/harness.sh,scenarios/01..08}` criada e validada sintaticamente (`sh -n`).
+- [x] Execução dos cenários comportamentais revisada e aprovada pelo usuário.
+
+**Review Notes:**
+- *(Vazio até ser revisado.)*
+
+---
+
 ## 5. Plano de Verificação
 
 ### Verificação Automatizada (Estrutura, Contrato e Persistência)
 
 ```bash
 ./tests/verify-assistant.sh
+```
+
+### Verificação Comportamental em Ambiente Simulado (Antigravity CLI)
+
+```bash
+./tests/behavior/run-all.sh
 ```
 
 ### Verificação Manual BDD (Antigravity Desktop e Antigravity CLI)
