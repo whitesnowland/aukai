@@ -2,7 +2,7 @@
 
 - **Slug:** `docker-runtime`
 - **Spec:** `docs/specs/docker-runtime.md`
-- **Status:** `pending`
+- **Status:** `working`
 - **Date:** `2026-12-17`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -54,7 +54,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-01`
 - **Layer:** `Infra`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `None`
 - **Spec Reference:** `BR-02`, `BR-03`, `BR-04`, `BR-05`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4` em `docs/specs/docker-runtime.md`
 
@@ -70,10 +70,10 @@ flowchart LR
   5. Alterar o diretório de trabalho para `$AUKAI_DATA_DIR` e executar `exec "$@"` (se nenhum argumento for passado, executar `exec agy`).
 
 **Definition of Done (DoD):**
-- [ ] `docker/entrypoint.sh` criado com permissão de execução (`chmod +x`) e validado com `sh -n`.
-- [ ] Provisiona estrutura canônica completa em diretório vazio.
-- [ ] Atualiza `AGENTS.md` automaticamente preservando `soul.md`, `memory.md` e arquivos em `memory/`.
-- [ ] Falha com mensagem clara e exit code != 0 em diretório somente leitura ou conflito de arquivo em `memory/`.
+- [x] `docker/entrypoint.sh` criado com permissão de execução (`chmod +x`) e validado com `sh -n`.
+- [x] Provisiona estrutura canônica completa em diretório vazio.
+- [x] Atualiza `AGENTS.md` automaticamente preservando `soul.md`, `memory.md` e arquivos em `memory/`.
+- [x] Falha com mensagem clara e exit code != 0 em diretório somente leitura ou conflito de arquivo em `memory/`.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
