@@ -114,7 +114,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-03`
 - **Layer:** `Tests`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-02`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04`, `BR-05`, `BR-06`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4` em `docs/specs/docker-runtime.md`
 
@@ -128,8 +128,8 @@ flowchart LR
   3. **Validação condicional com Docker Engine (se `docker` estiver instalado):** `docker compose config --quiet` (com aviso informativo se Docker não estiver instalado no host de teste).
 
 **Definition of Done (DoD):**
-- [ ] `tests/verify-docker.sh` criado com permissão de execução (`chmod +x`) e validado com `sh -n`.
-- [ ] Todos os testes de contrato e do entrypoint passam com exit code `0` e limpam arquivos temporários ao final.
+- [x] `tests/verify-docker.sh` criado com permissão de execução (`chmod +x`) e validado com `sh -n`.
+- [x] Todos os testes de contrato e do entrypoint passam com exit code `0` e limpam arquivos temporários ao final.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
