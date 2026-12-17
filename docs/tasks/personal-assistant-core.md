@@ -85,7 +85,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-02`
 - **Layer:** `Model`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-01`
 - **Spec Reference:** `BR-02`, `BR-03`, `BR-04`, `BR-05`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 5` em `docs/specs/personal-assistant-core.md`
 
@@ -98,9 +98,9 @@ flowchart LR
   - Tabela/lista de índice centralizador estruturada (`Assunto`, `Arquivo`, `Descrição`, `Última Atualização`), deixando explícito que o conteúdo detalhado fica exclusivamente em `memory/[assunto].md` (em `kebab-case`) e nunca diretamente no `memory.md`.
 
 **Definition of Done (DoD):**
-- [ ] `assistant/soul.md` criado com frontmatter `status: skeleton`, campo `name` vazio e estrutura Markdown legível.
-- [ ] `assistant/memory.md` criado com frontmatter `status: skeleton` e estrutura de índice centralizador apontando para `memory/[assunto].md`.
-- [ ] Ambos os arquivos seguem a convenção de chaves estruturais consistentes e não contêm dados pessoais pré-preenchidos.
+- [x] `assistant/soul.md` criado com frontmatter `status: skeleton`, campo `name` vazio e estrutura Markdown legível.
+- [x] `assistant/memory.md` criado com frontmatter `status: skeleton` e estrutura de índice centralizador apontando para `memory/[assunto].md`.
+- [x] Ambos os arquivos seguem a convenção de chaves estruturais consistentes e não contêm dados pessoais pré-preenchidos.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
