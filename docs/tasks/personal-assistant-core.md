@@ -141,7 +141,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-04`
 - **Layer:** `Tests`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-03`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-05`, `BR-07`, `BR-08`, `BR-09`, `Scenario 1`, `Scenario 6`, `Scenario 8` em `docs/specs/personal-assistant-core.md`
 
@@ -155,8 +155,8 @@ flowchart LR
   6. Teste de erro ao chamar `scripts/init-assistant.sh` sem argumentos (retorna exit code != 0).
 
 **Definition of Done (DoD):**
-- [ ] `tests/verify-assistant.sh` criado com permissão de execução (`chmod +x`).
-- [ ] Todos os casos de teste automatizados passam com exit code `0` e limpam diretórios temporários ao final.
+- [x] `tests/verify-assistant.sh` criado com permissão de execução (`chmod +x`).
+- [x] Todos os casos de teste automatizados passam com exit code `0` e limpam diretórios temporários ao final.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
