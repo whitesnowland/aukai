@@ -1,7 +1,7 @@
 # Núcleo do Assistente Pessoal Aukai (`soul.md` & `memory.md`)
 
 - **Slug:** `personal-assistant-core`
-- **Status:** `pending`
+- **Status:** `working`
 - **Depends On:** `None`
 - **Date:** `2026-12-17`
 - **Owner:** `whitesnowlandme@gmail.com`
