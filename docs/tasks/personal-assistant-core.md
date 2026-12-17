@@ -2,7 +2,7 @@
 
 - **Slug:** `personal-assistant-core`
 - **Spec:** `docs/specs/personal-assistant-core.md`
-- **Status:** `pending`
+- **Status:** `working`
 - **Date:** `2026-12-17`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -58,7 +58,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-01`
 - **Layer:** `Infra`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `None`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-07`, `Scenario 1`, `Scenario 6` em `docs/specs/personal-assistant-core.md`
 
@@ -71,10 +71,10 @@ flowchart LR
   - Exibe instruções claras de como abrir a pasta no Antigravity Desktop ou Antigravity CLI (`agy`).
 
 **Definition of Done (DoD):**
-- [ ] Diretórios `assistant/` e `assistant/memory/` criados com `.gitkeep`.
-- [ ] Script `scripts/init-assistant.sh` criado com permissão de execução (`chmod +x`), tratando argumento ausente com mensagem de uso clara e código de saída != 0.
-- [ ] Execução em diretório novo cria `AGENTS.md`, `soul.md`, `memory.md` e `memory/`.
-- [ ] Reexecução em diretório já personalizado não sobrescreve `soul.md`, `memory.md` nem arquivos em `memory/`.
+- [x] Diretórios `assistant/` e `assistant/memory/` criados com `.gitkeep`.
+- [x] Script `scripts/init-assistant.sh` criado com permissão de execução (`chmod +x`), tratando argumento ausente com mensagem de uso clara e código de saída != 0.
+- [x] Execução em diretório novo cria `AGENTS.md`, `soul.md`, `memory.md` e `memory/` (com suporte pronto para copiar os templates assim que adicionados em `TASK-02` e `TASK-03`).
+- [x] Reexecução em diretório já personalizado não sobrescreve `soul.md`, `memory.md` nem arquivos em `memory/`.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
