@@ -23,8 +23,44 @@ O funcionamento do Aukai gira em torno de uma estrutura simples de arquivos Mark
 
 ```text
 <pasta-do-assistente>/
+├── AGENTS.md                # Wrap nativo carregado pelo Antigravity Desktop e CLI
 ├── soul.md                  # Alma, nome e persona do assistente
 ├── memory.md                # Índice centralizador de referências por assunto
 └── memory/                  # Subpasta de memória persistente
     └── [assunto].md         # Arquivos temáticos de memória gerados ao longo do tempo
+```
+
+---
+
+## Como Usar
+
+### 1. Inicialize a pasta do seu assistente
+
+```bash
+./scripts/init-assistant.sh ~/meu-assistente
+```
+
+O script cria a estrutura canônica (`AGENTS.md`, `soul.md`, `memory.md` e `memory/`) sem sobrescrever arquivos já existentes.
+
+### 2. Abra no Antigravity Desktop ou Antigravity CLI
+
+- **Antigravity Desktop:** abra `~/meu-assistente` como workspace e inicie uma conversa.
+- **Antigravity CLI:**
+  ```bash
+  cd ~/meu-assistente
+  agy
+  ```
+
+Na primeira interação, o assistente detectará os esqueletos iniciais e perguntará apenas o **nome do personagem/persona**.
+
+### 3. Retome em um novo contexto
+
+Ao limpar a conversa ou abrir uma nova sessão, basta abrir novamente a pasta `~/meu-assistente` (ou indicá-la ao iniciar a conversa). O assistente recarregará `soul.md` e `memory.md` automaticamente, mantendo a persona e o histórico acumulado sem repetir o onboarding.
+
+### 4. Atualize apenas as regras no futuro
+
+Para atualizar `AGENTS.md` com melhorias futuras do Aukai preservando sua persona (`soul.md`) e memórias (`memory.md` e `memory/`):
+
+```bash
+./scripts/init-assistant.sh --update-rules ~/meu-assistente
 ```

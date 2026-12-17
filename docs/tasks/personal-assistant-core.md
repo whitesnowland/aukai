@@ -2,7 +2,7 @@
 
 - **Slug:** `personal-assistant-core`
 - **Spec:** `docs/specs/personal-assistant-core.md`
-- **Status:** `working`
+- **Status:** `implemented`
 - **Date:** `2026-12-17`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -167,7 +167,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-05`
 - **Layer:** `Docs`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-04`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-07` em `docs/specs/personal-assistant-core.md`
 
@@ -176,8 +176,8 @@ flowchart LR
 - Criar `CHANGELOG.md` seguindo Keep a Changelog (`docs/versioning.md`) registrando a entrega inicial da feature `personal-assistant-core`.
 
 **Definition of Done (DoD):**
-- [ ] `README.md` atualizado com instruções práticas para Antigravity Desktop e Antigravity CLI, preservando a simplicidade aprovada.
-- [ ] `CHANGELOG.md` criado no formato Keep a Changelog referenciando `personal-assistant-core` e as regras entregues.
+- [x] `README.md` atualizado com instruções práticas para Antigravity Desktop e Antigravity CLI, preservando a simplicidade aprovada.
+- [x] `CHANGELOG.md` criado no formato Keep a Changelog referenciando `personal-assistant-core` e as regras entregues.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
