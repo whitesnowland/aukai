@@ -1,7 +1,7 @@
 # Execução do Assistente Aukai em Container Docker com Persistência
 
 - **Slug:** `docker-runtime`
-- **Status:** `pending`
+- **Status:** `working`
 - **Depends On:** `docs/specs/personal-assistant-core.md`
 - **Date:** `2026-12-17`
 - **Owner:** `whitesnowlandme@gmail.com`
