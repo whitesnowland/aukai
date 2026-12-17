@@ -111,7 +111,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-03`
 - **Layer:** `Service`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-02`
 - **Spec Reference:** `BR-01`, `BR-03`, `BR-04`, `BR-05`, `BR-06`, `BR-07`, `BR-08`, `BR-09`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4`, `Scenario 5`, `Scenario 6`, `Scenario 7`, `Scenario 8` em `docs/specs/personal-assistant-core.md`
 
@@ -126,11 +126,11 @@ flowchart LR
   6. **Privacidade e Informações Confidenciais (`BR-08`):** Nunca gravar senhas, tokens, chaves privadas, credenciais ou dados confidenciais em `soul.md`, `memory.md` ou `memory/*.md`. Atender prontamente solicitações do usuário para consultar, editar ou excluir qualquer memória.
 
 **Definition of Done (DoD):**
-- [ ] `assistant/AGENTS.md` criado com tamanho `< 24,000` bytes.
-- [ ] Cobre explicitamente todas as regras `BR-01` a `BR-09` sem depender do Antigravity SDK.
-- [ ] Onboarding instrui explicitamente perguntar **apenas o nome** do personagem/persona.
-- [ ] Política de feedback distingue claramente salvamento autônomo silencioso vs. confirmação reativa explícita.
-- [ ] Proteção contra gravação de dados confidenciais e protocolo de reparo para referências quebradas documentados.
+- [x] `assistant/AGENTS.md` criado com tamanho `< 24,000` bytes.
+- [x] Cobre explicitamente todas as regras `BR-01` a `BR-09` sem depender do Antigravity SDK.
+- [x] Onboarding instrui explicitamente perguntar **apenas o nome** do personagem/persona.
+- [x] Política de feedback distingue claramente salvamento autônomo silencioso vs. confirmação reativa explícita.
+- [x] Proteção contra gravação de dados confidenciais e protocolo de reparo para referências quebradas documentados.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
