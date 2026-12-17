@@ -2,7 +2,7 @@
 
 - **Slug:** `docker-runtime`
 - **Spec:** `docs/specs/docker-runtime.md`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Date:** `2026-12-17`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -54,7 +54,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-01`
 - **Layer:** `Infra`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `None`
 - **Spec Reference:** `BR-02`, `BR-03`, `BR-04`, `BR-05`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4` em `docs/specs/docker-runtime.md`
 
@@ -84,7 +84,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-02`
 - **Layer:** `Infra`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-01`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04`, `BR-06`, `Scenario 1`, `Scenario 2`, `Scenario 3` em `docs/specs/docker-runtime.md`
 
@@ -114,7 +114,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-03`
 - **Layer:** `Tests`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-02`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04`, `BR-05`, `BR-06`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4` em `docs/specs/docker-runtime.md`
 
@@ -140,7 +140,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-04`
 - **Layer:** `Docs`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-03`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04` em `docs/specs/docker-runtime.md`
 
@@ -189,8 +189,8 @@ docker compose run --rm aukai
 
 > Auditoria independente inspecionando código, camadas, testes e cenários BDD. Subtasks mudam para `verified` na aprovação; a spec transiciona para `done` na aprovação (ou `rejected` na falha).
 
-- [ ] Todos os cenários BDD em `docs/specs/docker-runtime.md` passaram.
-- [ ] Nenhum comportamento não intencional ou violação da spec foi introduzido.
-- [ ] Plano de verificação executado e aprovado.
-- [ ] `CHANGELOG.md` e documentação relevante atualizados.
-- **Auditor Notes:**
+- [x] Todos os cenários BDD em `docs/specs/docker-runtime.md` passaram.
+- [x] Nenhum comportamento não intencional ou violação da spec foi introduzido.
+- [x] Plano de verificação executado e aprovado.
+- [x] `CHANGELOG.md` e documentação relevante atualizados.
+- **Auditor Notes:** Auditoria independente concluída com status **APPROVED** em `2026-12-17` na branch `feat/docker-runtime`. `./tests/verify-assistant.sh` (`34/34` PASS) e `./tests/verify-container.sh` (`27/27` PASS, incluindo `Scenario 1`–`Scenario 4` em container Docker real) passaram integralmente. Validação ao vivo ponta a ponta realizada em volume nomeado temporário (`aukai-validator-vol`, removido ao final): `agy login --no-browser` autenticou com sucesso dentro do container sem gravar credenciais em `/home/aukai/assistant/`; onboarding em volume vazio perguntou apenas o nome e gravou `soul.md` (`name: "Kael"`, `status: initialized`) e `memory.md` (`status: initialized`); gravação explícita de memória criou `memory/compromissos.md` e indexou em `memory.md`; novo container recriado no mesmo volume (sem `--continue`) retomou autenticação, persona (`Kael`) e memória (`Reunião de arquitetura — 18/12/2026 às 10:00`) sem re-login nem re-onboarding. Histórico `main..HEAD` limpo sem incluir rascunhos untracked. Todas as subtasks (`TASK-01`–`TASK-04`) aprovadas como `verified`.
