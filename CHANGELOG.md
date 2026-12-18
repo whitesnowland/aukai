@@ -4,6 +4,15 @@ Todas as mudanças relevantes deste projeto serão documentadas neste arquivo.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e este projeto adota [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.0.0] - 2026-12-18
+
+### Added
+- Aplicativo macOS nativo em Swift + SwiftUI + SwiftTerm (`macos/AukaiApp/`) com janela de terminal PTY dedicado conectado diretamente ao container do assistente (`macos-native-app`: `BR-04`, `BR-06`, `BR-07`).
+- Biblioteca `AukaiCore` com detecção prioritária de runtime Docker existente (OrbStack, Colima, Docker Desktop), instalação automática open-source de Colima + Docker CLI via Homebrew sob demanda, build automático de `aukai:latest`, detecção automática de login `agy` sem interceptação de tokens e encerramento limpo de sessão (`macos-native-app`: `BR-01`–`BR-08`).
+- Empacotamento standalone via `scripts/build-macos-app.sh` gerando `dist/Aukai.app` com artefatos de runtime embutidos em `Contents/Resources/runtime/` (`macos-native-app`: `BR-05`).
+- Testes unitários Swift Testing (`AukaiCoreTests`, 6 cenários BDD) e suíte `tests/verify-macos-app.sh` validando compilação, testes e integridade do bundle standalone (`macos-native-app`: `BR-01`–`BR-08`).
+- Guia do App macOS Nativo no `README.md` (`macos-native-app`: `BR-01`, `BR-02`, `BR-04`, `BR-05`).
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
