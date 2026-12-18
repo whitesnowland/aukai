@@ -78,7 +78,10 @@ struct RuntimeManagerTests {
           ? CommandResult(exitCode: 0, stdout: "v2")
           : CommandResult(exitCode: 1)
       }
-      if executable == "which" && args == ["colima"] {
+      if executable == "which" && (args == ["orbctl"] || args == ["colima"]) {
+        return CommandResult(exitCode: 1)
+      }
+      if executable == "test" && args == ["-d", "/Applications/Docker.app"] {
         return CommandResult(exitCode: 1)
       }
       if executable == "which" && args == ["brew"] {
@@ -182,5 +185,38 @@ struct RuntimeManagerTests {
     } catch {
       Issue.record("Erro inesperado: \(error)")
     }
+  }
+
+  // Regressao BR-01: PATH inclui ~/.orbstack/bin e OrbStack parado inicia via orbctl sem instalar Colima
+  @Test("Regressao BR-01: PATH inclui .orbstack/bin e OrbStack parado nunca instala Colima")
+  func stoppedOrbStackStartsWithoutInstallingColima() throws {
+    #expect(ProcessCommandRunner.standardPath.contains(".orbstack/bin"))
+
+    var orbStarted = false
+    let mock = MockCommandRunner { executable, args in
+      if executable == "docker" && args.first == "info" {
+        return orbStarted
+          ? CommandResult(exitCode: 0, stdout: "OrbStack orbstack")
+          : CommandResult(exitCode: 1)
+      }
+      if executable == "docker" && args == ["compose", "version"] {
+        return orbStarted ? CommandResult(exitCode: 0, stdout: "v5") : CommandResult(exitCode: 1)
+      }
+      if executable == "which" && args == ["orbctl"] {
+        return CommandResult(exitCode: 0, stdout: "/Users/test/.orbstack/bin/orbctl")
+      }
+      if executable == "orbctl" && args == ["start"] {
+        orbStarted = true
+        return CommandResult(exitCode: 0)
+      }
+      return CommandResult(exitCode: 0)
+    }
+
+    let manager = RuntimeManager(runner: mock, runtimeDirectory: fakeRuntimeDir)
+    let plan = try manager.prepareSession()
+
+    #expect(plan.provider == .orbstack)
+    #expect(!mock.invocations.contains { $0.executable == "brew" })
+    #expect(mock.invocations.contains { $0.executable == "orbctl" && $0.arguments == ["start"] })
   }
 }

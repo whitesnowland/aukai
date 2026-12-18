@@ -129,6 +129,48 @@ public final class RuntimeManager: Sendable {
       return active
     }
 
+    // Se OrbStack ja esta instalado (mesmo parado), inicia o OrbStack e NUNCA instala Colima (BR-01).
+    let hasOrbctl = runner.run(
+      executable: "which",
+      arguments: ["orbctl"],
+      workingDirectory: nil,
+      environment: [:]
+    ).succeeded
+
+    if hasOrbctl {
+      onLog("OrbStack detectado (parado). Iniciando OrbStack...")
+      let startOrb = runner.run(
+        executable: "orbctl",
+        arguments: ["start"],
+        workingDirectory: nil,
+        environment: [:]
+      )
+      guard startOrb.succeeded, let provider = detectActiveRuntime() else {
+        throw BootstrapError(
+          title: "OrbStack instalado, mas não iniciou",
+          message: startOrb.stderr.isEmpty ? "Não foi possível iniciar o OrbStack automaticamente." : startOrb.stderr.trimmingCharacters(in: .whitespacesAndNewlines),
+          suggestion: "Abra o app OrbStack manualmente e clique em Tentar Novamente."
+        )
+      }
+      return provider
+    }
+
+    // Se Docker Desktop ja esta instalado (parado), orienta o usuario e NUNCA instala Colima (BR-01).
+    let hasDockerDesktop = runner.run(
+      executable: "test",
+      arguments: ["-d", "/Applications/Docker.app"],
+      workingDirectory: nil,
+      environment: [:]
+    ).succeeded
+
+    if hasDockerDesktop {
+      throw BootstrapError(
+        title: "Docker Desktop não está em execução",
+        message: "O Docker Desktop está instalado, mas o daemon não está ativo.",
+        suggestion: "Abra o Docker Desktop e clique em Tentar Novamente."
+      )
+    }
+
     let hasColima = runner.run(
       executable: "which",
       arguments: ["colima"],
