@@ -223,4 +223,34 @@ struct RuntimeManagerTests {
     #expect(!mock.invocations.contains { $0.executable == "brew" })
     #expect(mock.invocations.contains { $0.executable == "orbctl" && $0.arguments == ["start"] })
   }
+
+  // Regressao Homebrew/Colima: quando plugin `docker compose` nao existe, usa `docker-compose` standalone
+  @Test("Regressao Colima: fallback automatico para binario docker-compose do Homebrew")
+  func fallsBackToStandaloneDockerComposeBinary() throws {
+    let mock = MockCommandRunner { executable, args in
+      if executable == "docker" && args.first == "info" {
+        return CommandResult(exitCode: 0, stdout: "Ubuntu 24.04.4 LTS colima")
+      }
+      if executable == "docker" && args == ["compose", "version"] {
+        return CommandResult(exitCode: 1, stderr: "docker: unknown command: docker compose")
+      }
+      if executable == "docker-compose" && args == ["version"] {
+        return CommandResult(exitCode: 0, stdout: "Docker Compose version 5.8.1")
+      }
+      if executable == "docker" && args == ["image", "inspect", "aukai:latest"] {
+        return CommandResult(exitCode: 0)
+      }
+      if executable == "docker-compose" && args.contains("--entrypoint") {
+        return CommandResult(exitCode: 0)
+      }
+      return CommandResult(exitCode: 0)
+    }
+
+    let manager = RuntimeManager(runner: mock, runtimeDirectory: fakeRuntimeDir)
+    let plan = try manager.prepareSession()
+
+    #expect(plan.provider == .colima)
+    #expect(plan.arguments.first == "docker-compose")
+    #expect(!plan.requiresLogin)
+  }
 }

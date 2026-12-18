@@ -50,7 +50,7 @@ public final class RuntimeManager: Sendable {
     )
   }
 
-  public func detectActiveRuntime() -> RuntimeProvider? {
+  public func detectActiveRuntime() -> (provider: RuntimeProvider, composeStyle: ComposeCommandStyle)? {
     let info = runner.run(
       executable: "docker",
       arguments: ["info", "--format", "{{.OperatingSystem}} {{.Name}}"],
@@ -61,27 +61,37 @@ public final class RuntimeManager: Sendable {
       return nil
     }
 
-    let compose = runner.run(
+    let composeStyle: ComposeCommandStyle
+    if runner.run(
       executable: "docker",
       arguments: ["compose", "version"],
       workingDirectory: nil,
       environment: [:]
-    )
-    guard compose.succeeded else {
+    ).succeeded {
+      composeStyle = .dockerPlugin
+    } else if runner.run(
+      executable: "docker-compose",
+      arguments: ["version"],
+      workingDirectory: nil,
+      environment: [:]
+    ).succeeded {
+      composeStyle = .standaloneBinary
+    } else {
       return nil
     }
 
     let combined = (info.stdout + " " + info.stderr).lowercased()
+    let provider: RuntimeProvider
     if combined.contains("orbstack") {
-      return .orbstack
+      provider = .orbstack
+    } else if combined.contains("colima") || combined.contains("lima") {
+      provider = .colima
+    } else if combined.contains("docker desktop") {
+      provider = .dockerDesktop
+    } else {
+      provider = .genericDocker
     }
-    if combined.contains("colima") || combined.contains("lima") {
-      return .colima
-    }
-    if combined.contains("docker desktop") {
-      return .dockerDesktop
-    }
-    return .genericDocker
+    return (provider, composeStyle)
   }
 
   public func prepareSession(
@@ -93,11 +103,12 @@ public final class RuntimeManager: Sendable {
 
     onPhase(.checkingRuntime)
     onLog("Verificando runtime compatível com Docker...")
-    let provider = try ensureRuntimeReady(onPhase: onPhase, onLog: onLog)
-    onLog("Runtime ativo detectado: \(provider.rawValue).")
+    let detected = try ensureRuntimeReady(onPhase: onPhase, onLog: onLog)
+    onLog("Runtime ativo detectado: \(detected.provider.rawValue).")
 
     try ensureImageBuilt(
       in: runtimeDir,
+      composeStyle: detected.composeStyle,
       forceRebuild: forceRebuild,
       onPhase: onPhase,
       onLog: onLog
@@ -105,7 +116,7 @@ public final class RuntimeManager: Sendable {
 
     onPhase(.checkingAuth)
     onLog("Verificando sessão do assistente no volume persistente...")
-    let authenticated = isAgyAuthenticated(in: runtimeDir)
+    let authenticated = isAgyAuthenticated(in: runtimeDir, composeStyle: detected.composeStyle)
     if authenticated {
       onLog("Sessão autenticada encontrada. Abrindo assistente...")
     } else {
@@ -113,7 +124,8 @@ public final class RuntimeManager: Sendable {
     }
 
     let plan = sessionBuilder.buildSessionPlan(
-      provider: provider,
+      provider: detected.provider,
+      composeStyle: detected.composeStyle,
       runtimeDirectory: runtimeDir,
       requiresLogin: !authenticated
     )
@@ -124,7 +136,7 @@ public final class RuntimeManager: Sendable {
   public func ensureRuntimeReady(
     onPhase: @Sendable (BootstrapPhase) -> Void = { _ in },
     onLog: @Sendable (String) -> Void = { _ in }
-  ) throws -> RuntimeProvider {
+  ) throws -> (provider: RuntimeProvider, composeStyle: ComposeCommandStyle) {
     if let active = detectActiveRuntime() {
       return active
     }
@@ -219,7 +231,7 @@ public final class RuntimeManager: Sendable {
   private func startColimaAndVerify(
     onPhase: @Sendable (BootstrapPhase) -> Void,
     onLog: @Sendable (String) -> Void
-  ) throws -> RuntimeProvider {
+  ) throws -> (provider: RuntimeProvider, composeStyle: ComposeCommandStyle) {
     onPhase(.startingColima)
     onLog("Iniciando daemon Colima...")
     let start = runner.run(
@@ -248,6 +260,7 @@ public final class RuntimeManager: Sendable {
 
   public func ensureImageBuilt(
     in runtimeDirectory: URL,
+    composeStyle: ComposeCommandStyle = .dockerPlugin,
     forceRebuild: Bool = false,
     onPhase: @Sendable (BootstrapPhase) -> Void = { _ in },
     onLog: @Sendable (String) -> Void = { _ in }
@@ -267,8 +280,7 @@ public final class RuntimeManager: Sendable {
 
     onPhase(.buildingImage)
     onLog("Construindo imagem \(Self.imageName)...")
-    var buildArgs = [
-      "compose",
+    var buildArgs = composeStyle.prefixArguments + [
       "--project-name",
       Self.composeProjectName,
       "build",
@@ -278,7 +290,7 @@ public final class RuntimeManager: Sendable {
     }
 
     let build = runner.run(
-      executable: "docker",
+      executable: composeStyle.executable,
       arguments: buildArgs,
       workingDirectory: runtimeDirectory,
       environment: [:]
@@ -295,11 +307,13 @@ public final class RuntimeManager: Sendable {
 
   /// Verifica apenas a existência de arquivos de sessão em `/home/aukai/.gemini`
   /// dentro do volume persistente — nunca lê nem imprime conteúdos de tokens (BR-04).
-  public func isAgyAuthenticated(in runtimeDirectory: URL) -> Bool {
+  public func isAgyAuthenticated(
+    in runtimeDirectory: URL,
+    composeStyle: ComposeCommandStyle = .dockerPlugin
+  ) -> Bool {
     let probe = runner.run(
-      executable: "docker",
-      arguments: [
-        "compose",
+      executable: composeStyle.executable,
+      arguments: composeStyle.prefixArguments + [
         "--project-name",
         Self.composeProjectName,
         "run",

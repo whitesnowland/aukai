@@ -7,6 +7,33 @@ public enum RuntimeProvider: String, Equatable, Sendable {
   case genericDocker = "Docker"
 }
 
+public enum ComposeCommandStyle: Equatable, Sendable {
+  case dockerPlugin
+  case standaloneBinary
+
+  public var executable: String {
+    switch self {
+    case .dockerPlugin:
+      return "docker"
+    case .standaloneBinary:
+      return "docker-compose"
+    }
+  }
+
+  public var prefixArguments: [String] {
+    switch self {
+    case .dockerPlugin:
+      return ["compose"]
+    case .standaloneBinary:
+      return []
+    }
+  }
+
+  public var envArgumentsPrefix: [String] {
+    [executable] + prefixArguments
+  }
+}
+
 public enum BootstrapPhase: Equatable, Sendable {
   case checkingRuntime
   case installingColima

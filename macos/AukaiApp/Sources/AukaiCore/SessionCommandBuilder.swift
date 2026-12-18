@@ -8,14 +8,13 @@ public struct SessionCommandBuilder: Sendable {
 
   public func buildSessionPlan(
     provider: RuntimeProvider,
+    composeStyle: ComposeCommandStyle = .dockerPlugin,
     runtimeDirectory: URL,
     requiresLogin: Bool,
     sessionId: String = UUID().uuidString.prefix(8).lowercased()
   ) -> RuntimeSessionPlan {
     let containerName = "aukai-session-\(sessionId)"
-    var args = [
-      "docker",
-      "compose",
+    var args = composeStyle.envArgumentsPrefix + [
       "--project-name",
       Self.composeProjectName,
       "run",
