@@ -1,7 +1,7 @@
 # Aplicativo macOS Nativo do Aukai (`1.0`)
 
 - **Slug:** `macos-native-app`
-- **Status:** `pending`
+- **Status:** `working`
 - **Depends On:** `docs/specs/docker-runtime.md`
 - **Date:** `2026-12-18`
 - **Owner:** `whitesnowlandme@gmail.com`
