@@ -2,7 +2,7 @@
 
 - **Slug:** `macos-native-app`
 - **Spec:** `docs/specs/macos-native-app.md`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Date:** `2026-12-18`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -54,7 +54,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-01`
 - **Layer:** `Infra`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `None`
 - **Spec Reference:** `BR-04`, `BR-05` em `docs/specs/macos-native-app.md`
 
@@ -75,7 +75,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-02`
 - **Layer:** `Service`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-01`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04`, `BR-05`, `BR-06`, `BR-08`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4`, `Scenario 6` em `docs/specs/macos-native-app.md`
 
@@ -107,7 +107,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-03`
 - **Layer:** `UI/UX`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-02`
 - **Spec Reference:** `BR-02`, `BR-03`, `BR-04`, `BR-06`, `BR-07`, `BR-08`, `Scenario 1`, `Scenario 3`, `Scenario 4`, `Scenario 5`, `Scenario 6` em `docs/specs/macos-native-app.md`
 
@@ -132,7 +132,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-04`
 - **Layer:** `Infra`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-03`
 - **Spec Reference:** `BR-05` em `docs/specs/macos-native-app.md`
 
@@ -157,7 +157,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-05`
 - **Layer:** `Tests`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-04`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04`, `BR-05`, `BR-06`, `BR-07`, `BR-08`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4`, `Scenario 5`, `Scenario 6` em `docs/specs/macos-native-app.md`
 
@@ -184,7 +184,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-06`
 - **Layer:** `Docs`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-05`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-04`, `BR-05` em `docs/specs/macos-native-app.md`
 
@@ -222,8 +222,8 @@ open dist/Aukai.app
 
 > Auditoria independente inspecionando código, camadas, testes e cenários BDD. Subtasks mudam para `verified` na aprovação; a spec transiciona para `done` na aprovação (ou `rejected` na falha).
 
-- [ ] Todos os cenários BDD em `docs/specs/macos-native-app.md` passaram.
-- [ ] Nenhum comportamento não intencional ou violação da spec foi introduzido.
-- [ ] Plano de verificação executado e aprovado.
-- [ ] `CHANGELOG.md` e documentação relevante atualizados.
-- **Auditor Notes:**
+- [x] Todos os cenários BDD em `docs/specs/macos-native-app.md` passaram.
+- [x] Nenhum comportamento não intencional ou violação da spec foi introduzido.
+- [x] Plano de verificação executado e aprovado.
+- [x] `CHANGELOG.md` e documentação relevante atualizados.
+- **Auditor Notes:** Auditoria independente concluída em `2026-12-18` sobre `feat/macos-native-app` com veredito **APPROVED**. Todos os 6 commits atômicos (`TASK-01`–`TASK-06`), regras de negócio (`BR-01`–`BR-08`), cenários BDD (`Scenario 1`–`Scenario 6`), conformidade de ToS (zero leitura/interceptação de tokens OAuth e zero uso de Antigravity SDK), estilo de código (`docs/coding-style.md`), `README.md` e `CHANGELOG.md` (`1.0.0`) foram validados. Execução completa do Plano de Verificação aprovada sem falhas: `./tests/verify-assistant.sh` (`34/34`), `./tests/verify-container.sh` (`24/24`) e `./tests/verify-macos-app.sh` (`15/15`, incluindo `swift test` `6/6` e build/validação standalone de `dist/Aukai.app`).
