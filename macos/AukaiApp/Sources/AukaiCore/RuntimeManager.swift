@@ -129,7 +129,19 @@ public final class RuntimeManager: Sendable {
       return active
     }
 
-    // Se OrbStack ja esta instalado (mesmo parado), inicia o OrbStack e NUNCA instala Colima (BR-01).
+    // Prioriza Colima quando ja estiver instalado (100% open-source).
+    let hasColima = runner.run(
+      executable: "which",
+      arguments: ["colima"],
+      workingDirectory: nil,
+      environment: [:]
+    ).succeeded
+
+    if hasColima {
+      return try startColimaAndVerify(onPhase: onPhase, onLog: onLog)
+    }
+
+    // Se OrbStack ou Docker Desktop ja estiverem instalados, respeita o runtime existente (BR-01).
     let hasOrbctl = runner.run(
       executable: "which",
       arguments: ["orbctl"],
@@ -155,7 +167,6 @@ public final class RuntimeManager: Sendable {
       return provider
     }
 
-    // Se Docker Desktop ja esta instalado (parado), orienta o usuario e NUNCA instala Colima (BR-01).
     let hasDockerDesktop = runner.run(
       executable: "test",
       arguments: ["-d", "/Applications/Docker.app"],
@@ -171,46 +182,44 @@ public final class RuntimeManager: Sendable {
       )
     }
 
-    let hasColima = runner.run(
+    let hasBrew = runner.run(
       executable: "which",
-      arguments: ["colima"],
+      arguments: ["brew"],
       workingDirectory: nil,
       environment: [:]
     ).succeeded
 
-    if !hasColima {
-      let hasBrew = runner.run(
-        executable: "which",
-        arguments: ["brew"],
-        workingDirectory: nil,
-        environment: [:]
-      ).succeeded
-
-      guard hasBrew else {
-        throw BootstrapError(
-          title: "Pré-requisito ausente (Docker / Homebrew)",
-          message: "Nenhum runtime Docker está ativo e o Homebrew não foi encontrado para instalar o Colima automaticamente.",
-          suggestion: "Instale o Homebrew (https://brew.sh) ou um runtime compatível com Docker (Colima, OrbStack ou Docker Desktop) e clique em Tentar Novamente."
-        )
-      }
-
-      onPhase(.installingColima)
-      onLog("Instalando colima, docker e docker-compose via Homebrew...")
-      let install = runner.run(
-        executable: "brew",
-        arguments: ["install", "colima", "docker", "docker-compose"],
-        workingDirectory: nil,
-        environment: [:]
+    guard hasBrew else {
+      throw BootstrapError(
+        title: "Pré-requisito ausente (Docker / Homebrew)",
+        message: "Nenhum runtime Docker está ativo e o Homebrew não foi encontrado para instalar o Colima automaticamente.",
+        suggestion: "Instale o Homebrew (https://brew.sh) ou um runtime compatível com Docker (Colima, OrbStack ou Docker Desktop) e clique em Tentar Novamente."
       )
-      guard install.succeeded else {
-        throw BootstrapError(
-          title: "Falha ao instalar Colima",
-          message: install.stderr.isEmpty ? "O Homebrew retornou erro durante a instalação." : install.stderr.trimmingCharacters(in: .whitespacesAndNewlines),
-          suggestion: "Verifique sua conexão com a internet e clique em Tentar Novamente."
-        )
-      }
     }
 
+    onPhase(.installingColima)
+    onLog("Instalando colima, docker e docker-compose via Homebrew...")
+    let install = runner.run(
+      executable: "brew",
+      arguments: ["install", "colima", "docker", "docker-compose"],
+      workingDirectory: nil,
+      environment: [:]
+    )
+    guard install.succeeded else {
+      throw BootstrapError(
+        title: "Falha ao instalar Colima",
+        message: install.stderr.isEmpty ? "O Homebrew retornou erro durante a instalação." : install.stderr.trimmingCharacters(in: .whitespacesAndNewlines),
+        suggestion: "Verifique sua conexão com a internet e clique em Tentar Novamente."
+      )
+    }
+
+    return try startColimaAndVerify(onPhase: onPhase, onLog: onLog)
+  }
+
+  private func startColimaAndVerify(
+    onPhase: @Sendable (BootstrapPhase) -> Void,
+    onLog: @Sendable (String) -> Void
+  ) throws -> RuntimeProvider {
     onPhase(.startingColima)
     onLog("Iniciando daemon Colima...")
     let start = runner.run(

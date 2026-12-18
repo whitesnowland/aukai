@@ -13,11 +13,12 @@ public final class ProcessCommandRunner: CommandRunning, @unchecked Sendable {
   public static var standardPath: String {
     let home = NSHomeDirectory()
     return [
-      "\(home)/.orbstack/bin",
-      "/Applications/OrbStack.app/Contents/MacOS/xbin",
-      "/Applications/Docker.app/Contents/Resources/bin",
       "/opt/homebrew/bin",
       "/usr/local/bin",
+      "\(home)/.orbstack/bin",
+      "\(home)/.rd/bin",
+      "/Applications/OrbStack.app/Contents/MacOS/xbin",
+      "/Applications/Docker.app/Contents/Resources/bin",
       "/usr/bin",
       "/bin",
       "/usr/sbin",

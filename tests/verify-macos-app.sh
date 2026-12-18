@@ -46,6 +46,7 @@ test_build_script_and_unit_tests() {
     fail "scripts/build-macos-app.sh contem erro de sintaxe"
   fi
 
+  rm -rf "$PACKAGE_DIR/.build/out/Intermediates.noindex/AukaiApp.build/Debug/AukaiCoreTests"*
   if swift test --package-path "$PACKAGE_DIR"; then
     pass "swift test (AukaiCoreTests) passou integralmente"
   else

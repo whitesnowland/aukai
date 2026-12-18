@@ -187,9 +187,10 @@ struct RuntimeManagerTests {
     }
   }
 
-  // Regressao BR-01: PATH inclui ~/.orbstack/bin e OrbStack parado inicia via orbctl sem instalar Colima
-  @Test("Regressao BR-01: PATH inclui .orbstack/bin e OrbStack parado nunca instala Colima")
+  // Regressao BR-01: PATH prioriza Homebrew/Colima, inclui .orbstack/bin e nao instala Colima se OrbStack existir
+  @Test("Regressao BR-01: PATH prioriza Homebrew/Colima e respeita OrbStack parado")
   func stoppedOrbStackStartsWithoutInstallingColima() throws {
+    #expect(ProcessCommandRunner.standardPath.hasPrefix("/opt/homebrew/bin:"))
     #expect(ProcessCommandRunner.standardPath.contains(".orbstack/bin"))
 
     var orbStarted = false
@@ -201,6 +202,9 @@ struct RuntimeManagerTests {
       }
       if executable == "docker" && args == ["compose", "version"] {
         return orbStarted ? CommandResult(exitCode: 0, stdout: "v5") : CommandResult(exitCode: 1)
+      }
+      if executable == "which" && args == ["colima"] {
+        return CommandResult(exitCode: 1)
       }
       if executable == "which" && args == ["orbctl"] {
         return CommandResult(exitCode: 0, stdout: "/Users/test/.orbstack/bin/orbctl")
