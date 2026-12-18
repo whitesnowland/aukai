@@ -147,10 +147,12 @@ test_container_runtime() {
     return 0
   fi
 
-  if (cd "$REPO_ROOT" && docker compose config --quiet); then
+  if (cd "$REPO_ROOT" && docker compose config --quiet 2>/dev/null); then
     pass "docker compose config valido"
+  elif command -v docker-compose >/dev/null 2>&1 && (cd "$REPO_ROOT" && docker-compose config --quiet 2>/dev/null); then
+    pass "docker-compose config valido"
   else
-    fail "docker compose config falhou"
+    fail "docker compose / docker-compose config falhou"
     return 0
   fi
 
