@@ -101,3 +101,29 @@ docker compose build --no-cache
 docker run --rm -v aukai-data:/home/aukai:ro -v "$PWD":/backup debian:bookworm-slim \
   tar czf /backup/aukai-backup.tar.gz -C /home/aukai assistant
 ```
+
+---
+
+## App macOS Nativo (`Aukai.app`)
+
+O Aukai também conta com um aplicativo nativo para macOS (Swift + SwiftUI + SwiftTerm) com janela própria de terminal dedicado conectado diretamente ao container do assistente:
+
+### 1. Compilar e empacotar o aplicativo standalone
+
+```bash
+./scripts/build-macos-app.sh
+```
+
+O script gera o bundle independente em `dist/Aukai.app` (com todos os artefatos de container embutidos em `Contents/Resources/runtime/`, pronto para copiar para `/Applications`).
+
+### 2. Abrir o aplicativo
+
+```bash
+open dist/Aukai.app
+```
+
+Na primeira execução, o aplicativo:
+1. Detecta automaticamente qualquer runtime compatível com Docker já ativo (OrbStack, Colima ou Docker Desktop) — ou instala **Colima + Docker CLI** (open-source via Homebrew) se nenhum estiver instalado.
+2. Constrói a imagem `aukai:latest` caso ainda não exista.
+3. Detecta se o volume `aukai-data` já possui login ativo do `agy` — se ainda não possuir, inicia automaticamente `agy login --no-browser` no terminal dedicado e segue para o assistente assim que o login concluir.
+4. Nas aberturas seguintes, entra diretamente na sessão preservando persona, memórias e login.

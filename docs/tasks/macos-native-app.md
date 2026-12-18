@@ -2,7 +2,7 @@
 
 - **Slug:** `macos-native-app`
 - **Spec:** `docs/specs/macos-native-app.md`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Date:** `2026-12-18`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -54,7 +54,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-01`
 - **Layer:** `Infra`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `None`
 - **Spec Reference:** `BR-04`, `BR-05` em `docs/specs/macos-native-app.md`
 
@@ -63,8 +63,8 @@ flowchart LR
 - Criar `macos/AukaiApp/Package.swift` (macOS 13+, Swift tools 5.9+) declarando a dependência `SwiftTerm` (`https://github.com/migueldeicaza/SwiftTerm.git`), a biblioteca `AukaiCore`, o executável `AukaiApp` e o target de testes `AukaiCoreTests`.
 
 **Definition of Done (DoD):**
-- [ ] `.gitignore` criado protegendo artefatos de build Swift e `dist/`.
-- [ ] `macos/AukaiApp/Package.swift` resolve a dependência `SwiftTerm` e define os targets `AukaiCore`, `AukaiApp` e `AukaiCoreTests`.
+- [x] `.gitignore` criado protegendo artefatos de build Swift e `dist/`.
+- [x] `macos/AukaiApp/Package.swift` resolve a dependência `SwiftTerm` e define os targets `AukaiCore`, `AukaiApp` e `AukaiCoreTests`.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
@@ -75,7 +75,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-02`
 - **Layer:** `Service`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-01`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04`, `BR-05`, `BR-06`, `BR-08`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4`, `Scenario 6` em `docs/specs/macos-native-app.md`
 
@@ -94,9 +94,9 @@ flowchart LR
     - Se autenticado: executa `docker compose run --rm --name <session> aukai` (`Scenario 3`).
 
 **Definition of Done (DoD):**
-- [ ] `AukaiCore` compila sem warnings críticos via `swift build`.
-- [ ] Nenhum método lê, armazena ou imprime conteúdos de tokens OAuth (`BR-04`).
-- [ ] Cobre `BR-01`–`BR-06` e `BR-08` com abstração testável (`CommandRunning`).
+- [x] `AukaiCore` compila sem warnings críticos via `swift build`.
+- [x] Nenhum método lê, armazena ou imprime conteúdos de tokens OAuth (`BR-04`).
+- [x] Cobre `BR-01`–`BR-06` e `BR-08` com abstração testável (`CommandRunning`).
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
@@ -107,7 +107,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-03`
 - **Layer:** `UI/UX`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-02`
 - **Spec Reference:** `BR-02`, `BR-03`, `BR-04`, `BR-06`, `BR-07`, `BR-08`, `Scenario 1`, `Scenario 3`, `Scenario 4`, `Scenario 5`, `Scenario 6` em `docs/specs/macos-native-app.md`
 
@@ -119,9 +119,9 @@ flowchart LR
 - `AukaiApp.swift`: `NSApplicationDelegate` interceptando `applicationWillTerminate` para finalizar o processo PTY e remover/parar o container da sessão sem deixar containers órfãos (`BR-07`, `Scenario 5`).
 
 **Definition of Done (DoD):**
-- [ ] Target `AukaiApp` compila nativamente via `swift build`.
-- [ ] Terminal PTY SwiftTerm conectado diretamente ao container sem campos de token ou interceptação de OAuth.
-- [ ] Encerramento limpo implementado em `applicationWillTerminate` e na troca/reinício de sessão.
+- [x] Target `AukaiApp` compila nativamente via `swift build`.
+- [x] Terminal PTY SwiftTerm conectado diretamente ao container sem campos de token ou interceptação de OAuth.
+- [x] Encerramento limpo implementado em `applicationWillTerminate` e na troca/reinício de sessão.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
@@ -132,7 +132,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-04`
 - **Layer:** `Infra`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-03`
 - **Spec Reference:** `BR-05` em `docs/specs/macos-native-app.md`
 
@@ -145,8 +145,8 @@ flowchart LR
   5. Empacota `Dockerfile`, `.dockerignore`, `docker-compose.yml`, `assistant/`, `scripts/init-assistant.sh` e `docker/entrypoint.sh` dentro de `dist/Aukai.app/Contents/Resources/runtime/` (`BR-05`).
 
 **Definition of Done (DoD):**
-- [ ] `scripts/build-macos-app.sh` executável (`chmod +x`) e validado com `sh -n`.
-- [ ] Gera `dist/Aukai.app` funcional com `Info.plist`, binário compilado e todos os artefatos de runtime embutidos em `Contents/Resources/runtime/`.
+- [x] `scripts/build-macos-app.sh` executável (`chmod +x`) e validado com `sh -n`.
+- [x] Gera `dist/Aukai.app` funcional com `Info.plist`, binário compilado e todos os artefatos de runtime embutidos em `Contents/Resources/runtime/`.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
@@ -157,7 +157,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-05`
 - **Layer:** `Tests`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-04`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-03`, `BR-04`, `BR-05`, `BR-06`, `BR-07`, `BR-08`, `Scenario 1`, `Scenario 2`, `Scenario 3`, `Scenario 4`, `Scenario 5`, `Scenario 6` em `docs/specs/macos-native-app.md`
 
@@ -172,8 +172,8 @@ flowchart LR
 - Criar `tests/verify-macos-app.sh` executando `swift test` em `macos/AukaiApp`, rodando `./scripts/build-macos-app.sh` e validando a integridade do bundle standalone `dist/Aukai.app` (binário executável, `Info.plist` válido via `plutil -lint`, todos os arquivos de `Contents/Resources/runtime/` presentes).
 
 **Definition of Done (DoD):**
-- [ ] `swift test` passa 100% em `macos/AukaiApp`.
-- [ ] `tests/verify-macos-app.sh` (`chmod +x`) passa 100% validando build e empacotamento standalone de `dist/Aukai.app`.
+- [x] `swift test` passa 100% em `macos/AukaiApp`.
+- [x] `tests/verify-macos-app.sh` (`chmod +x`) passa 100% validando build e empacotamento standalone de `dist/Aukai.app`.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
@@ -184,7 +184,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-06`
 - **Layer:** `Docs`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-05`
 - **Spec Reference:** `BR-01`, `BR-02`, `BR-04`, `BR-05` em `docs/specs/macos-native-app.md`
 
@@ -193,8 +193,8 @@ flowchart LR
 - Atualizar `CHANGELOG.md` com `## [1.0.0] - 2026-12-18` registrando a entrega do aplicativo macOS nativo (`macos-native-app`: `BR-01`–`BR-08`).
 
 **Definition of Done (DoD):**
-- [ ] `README.md` atualizado com instruções práticas do app macOS nativo.
-- [ ] `CHANGELOG.md` atualizado com a release `1.0.0` seguindo Keep a Changelog.
+- [x] `README.md` atualizado com instruções práticas do app macOS nativo.
+- [x] `CHANGELOG.md` atualizado com a release `1.0.0` seguindo Keep a Changelog.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
