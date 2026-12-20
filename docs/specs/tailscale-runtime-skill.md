@@ -1,7 +1,7 @@
 # Runtime Tailscale Sidecar & Skill de Acesso Remoto Privado
 
 - **Slug:** `tailscale-runtime-skill`
-- **Status:** `working`
+- **Status:** `done`
 - **Depends On:** `docs/specs/repo-restructure.md`
 - **Date:** `2026-12-20`
 - **Owner:** `whitesnowlandme@gmail.com`

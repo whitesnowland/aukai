@@ -2,7 +2,7 @@
 
 - **Slug:** `tailscale-runtime-skill`
 - **Spec:** `docs/specs/tailscale-runtime-skill.md`
-- **Status:** `implemented`
+- **Status:** `done`
 - **Date:** `2026-12-20`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -145,8 +145,8 @@ docker compose -f runtime/docker-compose.yml build
 
 > Auditoria independente inspecionando código, camadas, testes e cenários BDD. Subtasks mudam para `verified` na aprovação; a spec transiciona para `done` na aprovação (ou `rejected` na falha).
 
-- [ ] Todos os cenários BDD em `docs/specs/tailscale-runtime-skill.md` passaram.
-- [ ] Nenhum comportamento não intencional ou violação da spec foi introduzido.
-- [ ] Plano de verificação executado e aprovado.
-- [ ] `CHANGELOG.md` e documentação relevante atualizados.
-- **Auditor Notes:**
+- [x] Todos os cenários BDD em `docs/specs/tailscale-runtime-skill.md` passaram.
+- [x] Nenhum comportamento não intencional ou violação da spec foi introduzido.
+- [x] Plano de verificação executado e aprovado.
+- [x] `CHANGELOG.md` e documentação relevante atualizados.
+- **Auditor Notes:** Todas as 3 suítes (`verify-assistant.sh` 35/35, `verify-container.sh` 40/40, `verify-macos-app.sh` 18/18) aprovadas; merge autorizado pelo proprietário.
