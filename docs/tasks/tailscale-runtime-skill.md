@@ -62,7 +62,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-02`
 - **Layer:** `Service`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-01`
 - **Spec Reference:** `BR-01`, `BR-04`, `BR-06`, `Scenario 2`, `Scenario 4` em `docs/specs/tailscale-runtime-skill.md`
 
@@ -72,9 +72,9 @@ flowchart LR
 - `clients/macos/build-macos-app.sh`: copiar `runtime/docker-compose.tailscale.yml` e `runtime/skills/` para `$RUNTIME_DIR/runtime/`.
 
 **Definition of Done (DoD):**
-- [ ] `runtime/Dockerfile` copia `runtime/skills/` para `/opt/aukai/runtime-skills/`.
-- [ ] `runtime/entrypoint.sh` sincroniza skills de runtime preservando dados e skills customizadas do usuário.
-- [ ] `clients/macos/build-macos-app.sh` embute `docker-compose.tailscale.yml` e `skills/` no bundle standalone.
+- [x] `runtime/Dockerfile` copia `runtime/skills/` para `/opt/aukai/runtime-skills/`.
+- [x] `runtime/entrypoint.sh` sincroniza skills de runtime preservando dados e skills customizadas do usuário.
+- [x] `clients/macos/build-macos-app.sh` embute `docker-compose.tailscale.yml` e `skills/` no bundle standalone.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*

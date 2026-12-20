@@ -2,7 +2,8 @@ FROM debian:bookworm-slim
 
 ENV DEBIAN_FRONTEND=noninteractive \
     AUKAI_DATA_DIR=/home/aukai/assistant \
-    AUKAI_INIT_SCRIPT=/opt/aukai/scripts/init-assistant.sh
+    AUKAI_INIT_SCRIPT=/opt/aukai/scripts/init-assistant.sh \
+    AUKAI_RUNTIME_SKILLS_DIR=/opt/aukai/runtime-skills
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
@@ -27,6 +28,7 @@ RUN useradd --create-home --shell /bin/bash --uid 1000 aukai \
 
 COPY core/assistant/ /opt/aukai/assistant/
 COPY core/scripts/init-assistant.sh /opt/aukai/scripts/init-assistant.sh
+COPY runtime/skills/ /opt/aukai/runtime-skills/
 COPY runtime/entrypoint.sh /usr/local/bin/aukai-entrypoint.sh
 
 RUN chmod 755 /opt/aukai/scripts/init-assistant.sh /usr/local/bin/aukai-entrypoint.sh
