@@ -1,7 +1,7 @@
 # Reestruturação Modular do Repositório (Pronto para Multi-Repo)
 
 - **Slug:** `repo-restructure`
-- **Status:** `working`
+- **Status:** `done`
 - **Depends On:** `docs/specs/macos-native-app.md`
 - **Date:** `2026-12-20`
 - **Owner:** `whitesnowlandme@gmail.com`

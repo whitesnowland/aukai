@@ -2,7 +2,7 @@
 
 - **Slug:** `repo-restructure`
 - **Spec:** `docs/specs/repo-restructure.md`
-- **Status:** `implemented`
+- **Status:** `done`
 - **Date:** `2026-12-20`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -156,8 +156,8 @@ flowchart LR
 
 > Auditoria independente inspecionando código, camadas, testes e cenários BDD. Subtasks mudam para `verified` na aprovação; a spec transiciona para `done` na aprovação (ou `rejected` na falha).
 
-- [ ] Todos os cenários BDD em `docs/specs/repo-restructure.md` passaram.
-- [ ] Nenhum comportamento não intencional ou violação da spec foi introduzido.
-- [ ] Plano de verificação executado e aprovado.
-- [ ] `CHANGELOG.md` e documentação relevante atualizados.
-- **Auditor Notes:**
+- [x] Todos os cenários BDD em `docs/specs/repo-restructure.md` passaram.
+- [x] Nenhum comportamento não intencional ou violação da spec foi introduzido.
+- [x] Plano de verificação executado e aprovado.
+- [x] `CHANGELOG.md` e documentação relevante atualizados.
+- **Auditor Notes:** Todas as 3 suítes (`verify-assistant.sh` 34/34, `verify-container.sh` 28/28, `verify-macos-app.sh` 16/16) aprovadas com regressão zero; merge autorizado pelo proprietário.
