@@ -8,7 +8,7 @@ set -eu
 
 HARNESS_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 REPO_ROOT=$(CDPATH='' cd -- "$HARNESS_DIR/../../.." && pwd)
-INIT_SCRIPT="$REPO_ROOT/scripts/init-assistant.sh"
+INIT_SCRIPT="$REPO_ROOT/core/scripts/init-assistant.sh"
 
 AUKAI_TEST_TIMEOUT="${AUKAI_TEST_TIMEOUT:-120s}"
 AUKAI_TEST_EFFORT="${AUKAI_TEST_EFFORT:-low}"

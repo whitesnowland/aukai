@@ -28,19 +28,27 @@ A persistência do Aukai foi projetada para ser simples, modular e 100% legível
 
 ## 2. Estrutura do Repositório
 
+O repositório é organizado em três domínios independentes (`core/`, `runtime/` e `clients/`), preparados para evolução modular e futura separação em repositórios dedicados (*multi-repo*):
+
 ```text
 aukai/
-├── assistant/               # Template canônico distribuído (AGENTS.md, soul.md, memory.md, memory/)
-├── docker/                  # Entrypoint do container (validação de volume e atualização de AGENTS.md)
-├── macos/AukaiApp/          # Código-fonte do app macOS nativo (Swift + SwiftUI + SwiftTerm)
-│   ├── Sources/AukaiCore/   # Detecção de runtime, Colima/Docker, build, login automático e cleanup
-│   ├── Sources/AukaiApp/    # Interface SwiftUI e terminal PTY dedicado (SwiftTerm)
-│   └── Tests/AukaiCoreTests/# Testes unitários Swift Testing cobrindo os cenários do app
-├── scripts/                 # Scripts de inicialização local e empacotamento standalone do Aukai.app
-├── tests/                   # Suítes automatizadas (core, container, macOS app e testes comportamentais)
-├── wiki/                    # Documentação completa do projeto
-├── Dockerfile               # Imagem Linux com Antigravity CLI (agy) e usuário não-root
-└── docker-compose.yml       # Orquestração com volume nomeado único (aukai-data)
+├── core/                        # Núcleo do assistente (agnóstico de container e cliente)
+│   ├── assistant/               # Template canônico distribuído (AGENTS.md, soul.md, memory.md, memory/)
+│   └── scripts/                 # Script não-destrutivo de inicialização (init-assistant.sh)
+├── runtime/                     # Ambiente de execução isolado em container
+│   ├── Dockerfile               # Imagem Linux com Antigravity CLI (agy) e usuário não-root
+│   ├── .dockerignore            # Exclusões de contexto de build
+│   ├── docker-compose.yml       # Orquestração (name: aukai, volume nomeado único aukai-data)
+│   └── entrypoint.sh            # Validação de volume, bootstrap e atualização automática de AGENTS.md
+├── clients/                     # Interfaces de cliente separadas por plataforma
+│   └── macos/
+│       ├── AukaiApp/            # Código-fonte do app macOS nativo (Swift + SwiftUI + SwiftTerm)
+│       │   ├── Sources/AukaiCore/    # Detecção de runtime, Colima/Docker, build, login e cleanup
+│       │   ├── Sources/AukaiApp/     # Interface SwiftUI e terminal PTY dedicado (SwiftTerm)
+│       │   └── Tests/AukaiCoreTests/ # Testes unitários Swift Testing cobrindo os cenários do app
+│       └── build-macos-app.sh   # Empacotamento standalone do dist/Aukai.app
+├── tests/                       # Suítes automatizadas (core, container, macOS app e comportamentais)
+└── wiki/                        # Documentação completa do projeto
 ```
 
 ---

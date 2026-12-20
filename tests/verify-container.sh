@@ -3,11 +3,11 @@ set -eu
 
 SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 REPO_ROOT=$(CDPATH='' cd -- "$SCRIPT_DIR/.." && pwd)
-ENTRYPOINT="$REPO_ROOT/docker/entrypoint.sh"
-INIT_SCRIPT="$REPO_ROOT/scripts/init-assistant.sh"
-DOCKERFILE="$REPO_ROOT/Dockerfile"
-DOCKERIGNORE="$REPO_ROOT/.dockerignore"
-COMPOSE_FILE="$REPO_ROOT/docker-compose.yml"
+ENTRYPOINT="$REPO_ROOT/runtime/entrypoint.sh"
+INIT_SCRIPT="$REPO_ROOT/core/scripts/init-assistant.sh"
+DOCKERFILE="$REPO_ROOT/runtime/Dockerfile"
+DOCKERIGNORE="$REPO_ROOT/runtime/.dockerignore"
+COMPOSE_FILE="$REPO_ROOT/runtime/docker-compose.yml"
 
 TMP_DIR=""
 TEST_VOLUME=""
@@ -69,30 +69,31 @@ assert_not_grep() {
 }
 
 test_static_contract() {
-  assert_file "$DOCKERFILE" "Dockerfile existe"
-  assert_file "$DOCKERIGNORE" ".dockerignore existe"
-  assert_file "$COMPOSE_FILE" "docker-compose.yml existe"
-  assert_file "$ENTRYPOINT" "docker/entrypoint.sh existe"
+  assert_file "$DOCKERFILE" "runtime/Dockerfile existe"
+  assert_file "$DOCKERIGNORE" "runtime/.dockerignore existe"
+  assert_file "$COMPOSE_FILE" "runtime/docker-compose.yml existe"
+  assert_file "$ENTRYPOINT" "runtime/entrypoint.sh existe"
 
   if [ -x "$ENTRYPOINT" ]; then
-    pass "docker/entrypoint.sh possui permissao de execucao"
+    pass "runtime/entrypoint.sh possui permissao de execucao"
   else
-    fail "docker/entrypoint.sh nao possui permissao de execucao"
+    fail "runtime/entrypoint.sh nao possui permissao de execucao"
   fi
 
   if sh -n "$ENTRYPOINT"; then
-    pass "docker/entrypoint.sh valido sintaticamente (sh -n)"
+    pass "runtime/entrypoint.sh valido sintaticamente (sh -n)"
   else
-    fail "docker/entrypoint.sh possui erro de sintaxe"
+    fail "runtime/entrypoint.sh possui erro de sintaxe"
   fi
 
-  assert_grep '^USER aukai$' "$DOCKERFILE" "Dockerfile executa como usuario nao-root aukai"
-  assert_grep '/usr/local/bin/agy' "$DOCKERFILE" "Dockerfile expoe agy em /usr/local/bin"
-  assert_grep 'aukai-entrypoint\.sh' "$DOCKERFILE" "Dockerfile configura entrypoint do Aukai"
-  assert_not_grep 'antigravity-sdk' "$DOCKERFILE" "Dockerfile nao utiliza Antigravity SDK"
+  assert_grep '^USER aukai$' "$DOCKERFILE" "runtime/Dockerfile executa como usuario nao-root aukai"
+  assert_grep '/usr/local/bin/agy' "$DOCKERFILE" "runtime/Dockerfile expoe agy em /usr/local/bin"
+  assert_grep 'aukai-entrypoint\.sh' "$DOCKERFILE" "runtime/Dockerfile configura entrypoint do Aukai"
+  assert_not_grep 'antigravity-sdk' "$DOCKERFILE" "runtime/Dockerfile nao utiliza Antigravity SDK"
 
-  assert_not_grep '^[[:space:]]*ports:' "$COMPOSE_FILE" "docker-compose.yml nao expoe portas de rede"
-  assert_grep 'aukai-data:/home/aukai' "$COMPOSE_FILE" "docker-compose.yml monta volume nomeado unico aukai-data"
+  assert_grep '^name: aukai$' "$COMPOSE_FILE" "runtime/docker-compose.yml fixa nome do projeto como aukai"
+  assert_not_grep '^[[:space:]]*ports:' "$COMPOSE_FILE" "runtime/docker-compose.yml nao expoe portas de rede"
+  assert_grep 'aukai-data:/home/aukai' "$COMPOSE_FILE" "runtime/docker-compose.yml monta volume nomeado unico aukai-data"
 }
 
 test_entrypoint_scenarios() {
@@ -147,17 +148,17 @@ test_container_runtime() {
     return 0
   fi
 
-  if (cd "$REPO_ROOT" && docker compose config --quiet 2>/dev/null); then
-    pass "docker compose config valido"
-  elif command -v docker-compose >/dev/null 2>&1 && (cd "$REPO_ROOT" && docker-compose config --quiet 2>/dev/null); then
-    pass "docker-compose config valido"
+  if (cd "$REPO_ROOT" && docker compose -f "$COMPOSE_FILE" config --quiet 2>/dev/null); then
+    pass "docker compose -f runtime/docker-compose.yml config valido"
+  elif command -v docker-compose >/dev/null 2>&1 && (cd "$REPO_ROOT" && docker-compose -f "$COMPOSE_FILE" config --quiet 2>/dev/null); then
+    pass "docker-compose -f runtime/docker-compose.yml config valido"
   else
     fail "docker compose / docker-compose config falhou"
     return 0
   fi
 
   if ! docker image inspect aukai:latest >/dev/null 2>&1; then
-    printf 'INFO: imagem aukai:latest nao encontrada; execute "docker compose build" para testes de container.\n'
+    printf 'INFO: imagem aukai:latest nao encontrada; execute "docker compose -f runtime/docker-compose.yml build" para testes de container.\n'
     return 0
   fi
 

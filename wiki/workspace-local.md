@@ -9,7 +9,7 @@ Se preferir rodar o Aukai diretamente na sua máquina sem container, você pode 
 ### 1. Inicialize a pasta do assistente
 
 ```bash
-./scripts/init-assistant.sh ~/meu-assistente
+./core/scripts/init-assistant.sh ~/meu-assistente
 ```
 
 O script é **não-destrutivo**: cria a estrutura canônica (`AGENTS.md`, `soul.md`, `memory.md` e `memory/`) sem sobrescrever arquivos já existentes.
@@ -34,7 +34,7 @@ Ao limpar a conversa ou abrir uma nova sessão, basta abrir novamente a pasta `~
 Para atualizar `AGENTS.md` com melhorias de versões futuras do Aukai preservando `soul.md`, `memory.md` e `memory/`:
 
 ```bash
-./scripts/init-assistant.sh --update-rules ~/meu-assistente
+./core/scripts/init-assistant.sh --update-rules ~/meu-assistente
 ```
 
 ---

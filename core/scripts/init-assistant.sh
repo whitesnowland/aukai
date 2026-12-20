@@ -2,15 +2,15 @@
 set -eu
 
 SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
-REPO_ROOT=$(CDPATH='' cd -- "$SCRIPT_DIR/.." && pwd)
-TEMPLATE_DIR="$REPO_ROOT/assistant"
+CORE_ROOT=$(CDPATH='' cd -- "$SCRIPT_DIR/.." && pwd)
+TEMPLATE_DIR="$CORE_ROOT/assistant"
 
 UPDATE_RULES=0
 TARGET_DIR=""
 
 usage() {
   cat >&2 <<'EOF'
-Uso: ./scripts/init-assistant.sh [--update-rules] <diretorio-destino>
+Uso: ./core/scripts/init-assistant.sh [--update-rules] <diretorio-destino>
 
 Inicializa uma pasta de assistente pessoal Aukai com a estrutura canonica:
   - AGENTS.md   (wrap nativo do Antigravity Desktop e Antigravity CLI)
