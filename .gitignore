@@ -1,4 +1,4 @@
 .DS_Store
 dist/
-macos/AukaiApp/.build/
-macos/AukaiApp/.swiftpm/
+clients/macos/AukaiApp/.build/
+clients/macos/AukaiApp/.swiftpm/
