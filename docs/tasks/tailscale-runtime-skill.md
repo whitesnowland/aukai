@@ -85,7 +85,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-03`
 - **Layer:** `Tests`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-02`
 - **Spec Reference:** `Scenario 1`–`Scenario 4` em `docs/specs/tailscale-runtime-skill.md`
 
@@ -101,9 +101,9 @@ flowchart LR
 - Reconstruir `aukai:latest` e executar as 3 suítes (`verify-assistant.sh`, `verify-container.sh`, `verify-macos-app.sh`).
 
 **Definition of Done (DoD):**
-- [ ] `./tests/verify-assistant.sh` passa 100%.
-- [ ] `./tests/verify-container.sh` passa 100% (local + container real no Colima).
-- [ ] `./tests/verify-macos-app.sh` passa 100%.
+- [x] `./tests/verify-assistant.sh` passa 100%.
+- [x] `./tests/verify-container.sh` passa 100% (local + container real no Colima).
+- [x] `./tests/verify-macos-app.sh` passa 100%.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*

@@ -85,6 +85,8 @@ test_standalone_bundle() {
   assert_file "$RUNTIME_DIR/runtime/Dockerfile" "runtime/Dockerfile embutido no bundle"
   assert_file "$RUNTIME_DIR/runtime/.dockerignore" "runtime/.dockerignore embutido no bundle"
   assert_file "$RUNTIME_DIR/runtime/docker-compose.yml" "runtime/docker-compose.yml embutido no bundle"
+  assert_file "$RUNTIME_DIR/runtime/docker-compose.tailscale.yml" "runtime/docker-compose.tailscale.yml embutido no bundle"
+  assert_file "$RUNTIME_DIR/runtime/skills/tailscale-setup/SKILL.md" "runtime/skills/tailscale-setup/SKILL.md embutido no bundle"
   assert_file "$RUNTIME_DIR/core/assistant/AGENTS.md" "core/assistant/AGENTS.md embutido no bundle"
   assert_file "$RUNTIME_DIR/core/assistant/soul.md" "core/assistant/soul.md embutido no bundle"
   assert_file "$RUNTIME_DIR/core/assistant/memory.md" "core/assistant/memory.md embutido no bundle"
