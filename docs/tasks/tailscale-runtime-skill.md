@@ -2,7 +2,7 @@
 
 - **Slug:** `tailscale-runtime-skill`
 - **Spec:** `docs/specs/tailscale-runtime-skill.md`
-- **Status:** `working`
+- **Status:** `implemented`
 - **Date:** `2026-12-20`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -114,7 +114,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-04`
 - **Layer:** `Docs`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-03`
 - **Spec Reference:** `docs/specs/tailscale-runtime-skill.md`
 
@@ -124,8 +124,8 @@ flowchart LR
 - Registrar a nova feature em `CHANGELOG.md` sob `## [Unreleased]`.
 
 **Definition of Done (DoD):**
-- [ ] `wiki/arquitetura-de-arquivos.md` e `wiki/container-docker.md` atualizados.
-- [ ] `CHANGELOG.md` atualizado.
+- [x] `wiki/arquitetura-de-arquivos.md` e `wiki/container-docker.md` atualizados.
+- [x] `CHANGELOG.md` atualizado.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*

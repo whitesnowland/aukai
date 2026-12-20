@@ -38,8 +38,11 @@ aukai/
 ├── runtime/                     # Ambiente de execução isolado em container
 │   ├── Dockerfile               # Imagem Linux com Antigravity CLI (agy) e usuário não-root
 │   ├── .dockerignore            # Exclusões de contexto de build
-│   ├── docker-compose.yml       # Orquestração (name: aukai, volume nomeado único aukai-data)
-│   └── entrypoint.sh            # Validação de volume, bootstrap e atualização automática de AGENTS.md
+│   ├── docker-compose.yml       # Orquestração padrão (name: aukai, volume nomeado único aukai-data)
+│   ├── docker-compose.tailscale.yml # Overlay opcional de Sidecar Tailscale para acesso remoto privado
+│   ├── entrypoint.sh            # Validação de volume, bootstrap, AGENTS.md e sincronização de runtime/skills
+│   └── skills/                  # Skills específicas do ambiente de container (injetadas em .agents/skills/)
+│       └── tailscale-setup/     # Guia sob demanda de acesso remoto privado com Tailscale (Sidecar)
 ├── clients/                     # Interfaces de cliente separadas por plataforma
 │   └── macos/
 │       ├── AukaiApp/            # Código-fonte do app macOS nativo (Swift + SwiftUI + SwiftTerm)

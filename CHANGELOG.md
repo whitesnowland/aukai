@@ -6,6 +6,11 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e es
 
 ## [Unreleased]
 
+### Added
+- Overlay opcional de Sidecar Tailscale (`runtime/docker-compose.tailscale.yml`) usando `tailscale/tailscale:stable` com `TS_USERSPACE=true`, volume de estado `aukai-tailscale-state`, zero portas públicas e `network_mode: service:tailscale` para o serviço `aukai` (`tailscale-runtime-skill`: `BR-01`, `BR-03`, `BR-05`).
+- Camada de skills de ambiente em `runtime/skills/` e primeira skill oficial `runtime/skills/tailscale-setup/SKILL.md` com descoberta nativa sob demanda do Antigravity (`.agents/skills/tailscale-setup/SKILL.md`), sincronizada automaticamente pelo `runtime/entrypoint.sh` preservando `soul.md`, `memory/` e skills customizadas do usuário (`tailscale-runtime-skill`: `BR-01`, `BR-02`, `BR-04`).
+- Inclusão do overlay Tailscale e de `runtime/skills/` no bundle standalone `dist/Aukai.app` via `clients/macos/build-macos-app.sh` e cobertura automatizada em `tests/verify-assistant.sh`, `tests/verify-container.sh` e `tests/verify-macos-app.sh` (`tailscale-runtime-skill`: `BR-06`).
+
 ### Changed
 - Reestruturação modular do repositório em três domínios desacoplados prontos para futura extração *multi-repo*: `core/` (`assistant/`, `scripts/init-assistant.sh`), `runtime/` (`Dockerfile`, `.dockerignore`, `docker-compose.yml`, `entrypoint.sh`) e `clients/macos/` (`AukaiApp/`, `build-macos-app.sh`) (`repo-restructure`: `BR-01`, `BR-03`, `BR-06`).
 - `runtime/docker-compose.yml` passa a declarar explicitamente `name: aukai` e `build: { context: .., dockerfile: runtime/Dockerfile }`, preservando o nome do volume persistente `aukai_aukai-data` sem migração de dados (`repo-restructure`: `BR-02`, `BR-04`).

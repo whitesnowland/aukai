@@ -39,7 +39,7 @@ docker compose -f runtime/docker-compose.yml run --rm aukai
 ## Persistência, Atualização e Backup
 
 - **Volume nomeado único (`aukai-data`):** montado em `/home/aukai`, persiste `/home/aukai/assistant/` (`AGENTS.md`, `soul.md`, `memory.md` e `memory/`) e o estado de login do `agy`.
-- **Atualização automática de `AGENTS.md`:** a cada subida do container, o `runtime/entrypoint.sh` valida permissões/integridade do volume, cria esqueletos se o volume estiver vazio e atualiza `AGENTS.md` com a versão da imagem preservando integralmente `soul.md`, `memory.md` e `memory/`.
+- **Atualização automática de `AGENTS.md` e skills de ambiente:** a cada subida do container, o `runtime/entrypoint.sh` valida permissões/integridade do volume, cria esqueletos se o volume estiver vazio, atualiza `AGENTS.md` e sincroniza as skills gerenciadas de `runtime/skills/` em `.agents/skills/` preservando integralmente `soul.md`, `memory.md`, `memory/` e quaisquer skills customizadas criadas pelo usuário.
 - **Execução segura:** o container roda como usuário não-root `aukai` (`uid=1000`), sem portas expostas.
 
 ```bash
@@ -50,6 +50,24 @@ docker compose -f runtime/docker-compose.yml build --no-cache
 docker run --rm -v aukai-data:/home/aukai:ro -v "$PWD":/backup debian:bookworm-slim \
   tar czf /backup/aukai-backup.tar.gz -C /home/aukai assistant
 ```
+
+---
+
+## Acesso Remoto Privado com Tailscale (Sidecar Opcional)
+
+Se o container do Aukai estiver rodando em uma **VPS Linux**, em um computador **Windows (Docker Desktop/WSL2)** ou em outro servidor, você pode conectá-lo à sua rede privada **Tailscale** sem expor portas públicas usando o overlay oficial `runtime/docker-compose.tailscale.yml`:
+
+```bash
+# 1. Subir o sidecar Tailscale (abre link de login nos logs ou aceita TS_AUTHKEY no ambiente)
+docker compose -f runtime/docker-compose.yml -f runtime/docker-compose.tailscale.yml up -d tailscale
+docker compose -f runtime/docker-compose.yml -f runtime/docker-compose.tailscale.yml logs -f tailscale
+
+# 2. Executar o assistente compartilhando a rede privada do sidecar
+docker compose -f runtime/docker-compose.yml -f runtime/docker-compose.tailscale.yml run --rm aukai
+```
+
+- O sidecar oficial (`tailscale/tailscale:stable`) roda com `TS_USERSPACE=true` por padrão (portável em Windows, Linux/VPS e macOS sem `--privileged`), persiste seu estado no volume `aukai-tailscale-state` e registra o dispositivo como `aukai` na sua Tailnet (personalizável via `AUKAI_TAILSCALE_HOSTNAME`).
+- **Skill guiada embutida (`tailscale-setup`):** o próprio assistente no container já recebe automaticamente a skill `.agents/skills/tailscale-setup/SKILL.md`. Basta perguntar no chat como configurar acesso remoto ou Tailscale para receber o passo a passo adaptado ao seu sistema operacional.
 
 ---
 
