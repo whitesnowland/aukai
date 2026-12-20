@@ -2,8 +2,8 @@
 set -eu
 
 SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
-REPO_ROOT=$(CDPATH='' cd -- "$SCRIPT_DIR/.." && pwd)
-PACKAGE_DIR="$REPO_ROOT/macos/AukaiApp"
+REPO_ROOT=$(CDPATH='' cd -- "$SCRIPT_DIR/../.." && pwd)
+PACKAGE_DIR="$SCRIPT_DIR/AukaiApp"
 DIST_DIR="$REPO_ROOT/dist"
 APP_BUNDLE="$DIST_DIR/Aukai.app"
 CONTENTS_DIR="$APP_BUNDLE/Contents"
@@ -23,7 +23,7 @@ fi
 
 printf 'Empacotando bundle standalone em %s...\n' "$APP_BUNDLE"
 rm -rf "$APP_BUNDLE"
-mkdir -p "$MACOS_DIR" "$RUNTIME_DIR/scripts" "$RUNTIME_DIR/docker"
+mkdir -p "$MACOS_DIR" "$RUNTIME_DIR/core/scripts" "$RUNTIME_DIR/runtime"
 
 cp "$EXECUTABLE_SRC" "$MACOS_DIR/Aukai"
 chmod 755 "$MACOS_DIR/Aukai"
@@ -60,13 +60,14 @@ cat > "$CONTENTS_DIR/Info.plist" <<'EOF'
 EOF
 
 # Embute todos os artefatos de container para funcionamento standalone (BR-05)
-cp "$REPO_ROOT/Dockerfile" "$RUNTIME_DIR/Dockerfile"
-cp "$REPO_ROOT/.dockerignore" "$RUNTIME_DIR/.dockerignore"
-cp "$REPO_ROOT/docker-compose.yml" "$RUNTIME_DIR/docker-compose.yml"
-cp -R "$REPO_ROOT/assistant" "$RUNTIME_DIR/assistant"
-cp "$REPO_ROOT/scripts/init-assistant.sh" "$RUNTIME_DIR/scripts/init-assistant.sh"
-cp "$REPO_ROOT/docker/entrypoint.sh" "$RUNTIME_DIR/docker/entrypoint.sh"
-chmod 755 "$RUNTIME_DIR/scripts/init-assistant.sh" "$RUNTIME_DIR/docker/entrypoint.sh"
+cp "$REPO_ROOT/runtime/.dockerignore" "$RUNTIME_DIR/.dockerignore"
+cp "$REPO_ROOT/runtime/Dockerfile" "$RUNTIME_DIR/runtime/Dockerfile"
+cp "$REPO_ROOT/runtime/.dockerignore" "$RUNTIME_DIR/runtime/.dockerignore"
+cp "$REPO_ROOT/runtime/docker-compose.yml" "$RUNTIME_DIR/runtime/docker-compose.yml"
+cp "$REPO_ROOT/runtime/entrypoint.sh" "$RUNTIME_DIR/runtime/entrypoint.sh"
+cp -R "$REPO_ROOT/core/assistant" "$RUNTIME_DIR/core/assistant"
+cp "$REPO_ROOT/core/scripts/init-assistant.sh" "$RUNTIME_DIR/core/scripts/init-assistant.sh"
+chmod 755 "$RUNTIME_DIR/core/scripts/init-assistant.sh" "$RUNTIME_DIR/runtime/entrypoint.sh"
 
 printf 'Bundle standalone criado com sucesso: %s\n' "$APP_BUNDLE"
 printf 'Para abrir: open "%s"\n' "$APP_BUNDLE"

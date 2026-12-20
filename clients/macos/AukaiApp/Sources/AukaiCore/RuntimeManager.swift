@@ -27,13 +27,15 @@ public final class RuntimeManager: Sendable {
     var candidates: [URL] = []
 
     if let resourceURL = bundle.resourceURL {
+      candidates.append(resourceURL.appendingPathComponent("runtime/runtime", isDirectory: true))
       candidates.append(resourceURL.appendingPathComponent("runtime", isDirectory: true))
     }
 
     let currentDir = URL(fileURLWithPath: fm.currentDirectoryPath, isDirectory: true)
+    candidates.append(currentDir.appendingPathComponent("runtime", isDirectory: true))
+    candidates.append(currentDir.deletingLastPathComponent().appendingPathComponent("runtime", isDirectory: true))
+    candidates.append(currentDir.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("runtime", isDirectory: true))
     candidates.append(currentDir)
-    candidates.append(currentDir.deletingLastPathComponent())
-    candidates.append(currentDir.deletingLastPathComponent().deletingLastPathComponent())
 
     for candidate in candidates {
       let composeFile = candidate.appendingPathComponent("docker-compose.yml")
@@ -46,7 +48,7 @@ public final class RuntimeManager: Sendable {
     throw BootstrapError(
       title: "Artefatos do container não encontrados",
       message: "Não foi possível localizar Dockerfile e docker-compose.yml no bundle do Aukai.",
-      suggestion: "Reconstrua o aplicativo usando ./scripts/build-macos-app.sh."
+      suggestion: "Reconstrua o aplicativo usando ./clients/macos/build-macos-app.sh."
     )
   }
 

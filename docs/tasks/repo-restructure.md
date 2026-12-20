@@ -80,7 +80,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-02`
 - **Layer:** `Service`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-01`
 - **Spec Reference:** `BR-02`, `BR-03`, `BR-04`, `Scenario 3` em `docs/specs/repo-restructure.md`
 
@@ -92,9 +92,9 @@ flowchart LR
 - `clients/macos/AukaiApp/Sources/AukaiCore/RuntimeManager.swift`: resolver `docker-compose.yml` em `Contents/Resources/runtime/runtime/docker-compose.yml` (ou `Contents/Resources/runtime/docker-compose.yml`) e fallback para `<repo>/runtime/docker-compose.yml`.
 
 **Definition of Done (DoD):**
-- [ ] `core/scripts/init-assistant.sh` funciona a partir da nova localização.
-- [ ] `runtime/docker-compose.yml` válido (`config --quiet`), com `name: aukai` e build funcional.
-- [ ] `clients/macos/build-macos-app.sh` compila e empacota `dist/Aukai.app` standalone funcional.
+- [x] `core/scripts/init-assistant.sh` funciona a partir da nova localização.
+- [x] `runtime/docker-compose.yml` válido (`config --quiet`), com `name: aukai` e build funcional.
+- [x] `clients/macos/build-macos-app.sh` compila e empacota `dist/Aukai.app` standalone funcional.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*

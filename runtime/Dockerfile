@@ -25,9 +25,9 @@ RUN useradd --create-home --shell /bin/bash --uid 1000 aukai \
   && mkdir -p /opt/aukai/scripts /home/aukai/assistant \
   && chown -R aukai:aukai /home/aukai
 
-COPY assistant/ /opt/aukai/assistant/
-COPY scripts/init-assistant.sh /opt/aukai/scripts/init-assistant.sh
-COPY docker/entrypoint.sh /usr/local/bin/aukai-entrypoint.sh
+COPY core/assistant/ /opt/aukai/assistant/
+COPY core/scripts/init-assistant.sh /opt/aukai/scripts/init-assistant.sh
+COPY runtime/entrypoint.sh /usr/local/bin/aukai-entrypoint.sh
 
 RUN chmod 755 /opt/aukai/scripts/init-assistant.sh /usr/local/bin/aukai-entrypoint.sh
 
