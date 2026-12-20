@@ -15,7 +15,7 @@ O **Aukai.app** é um aplicativo nativo para macOS (macOS 13+, Apple Silicon e I
 open dist/Aukai.app
 ```
 
-O bundle gerado em `dist/Aukai.app` é **standalone**: embute a subárvore limpa de `core/` (`assistant/` e `scripts/init-assistant.sh`) e `runtime/` (`Dockerfile`, `.dockerignore`, `docker-compose.yml` e `entrypoint.sh`) dentro de `Aukai.app/Contents/Resources/runtime/`, podendo ser movido para `/Applications` sem depender do repositório clonado.
+O bundle gerado em `dist/Aukai.app` é **standalone**: embute a subárvore limpa de `core/` (`assistant/` e `scripts/init-assistant.sh`) e `runtime/` (`Dockerfile`, `.dockerignore`, `docker-compose.yml`, `docker-compose.tailscale.yml`, `entrypoint.sh` e `skills/`) dentro de `Aukai.app/Contents/Resources/runtime/`, podendo ser movido para `/Applications` sem depender do repositório clonado.
 
 ---
 

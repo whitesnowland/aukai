@@ -124,6 +124,12 @@ test_init_and_persistence() {
   assert_file "$target/memory.md" "init cria memory.md no destino"
   assert_dir "$target/memory" "init cria subpasta memory/ no destino"
 
+  if [ ! -e "$target/.agents/skills/tailscale-setup" ]; then
+    pass "init local nao injeta skill de runtime tailscale-setup no core"
+  else
+    fail "init local nao deveria criar .agents/skills/tailscale-setup"
+  fi
+
   # Simula assistente ja personalizado e com memoria acumulada
   printf '%s\n' "---" "status: initialized" 'name: "Aukai"' "---" > "$target/soul.md"
   printf '%s\n' "---" "status: initialized" "---" "| Projetos | memory/projetos.md |" > "$target/memory.md"
