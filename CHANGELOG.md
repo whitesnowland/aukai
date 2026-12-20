@@ -4,6 +4,14 @@ Todas as mudanças relevantes deste projeto serão documentadas neste arquivo.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e este projeto adota [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Changed
+- Reestruturação modular do repositório em três domínios desacoplados prontos para futura extração *multi-repo*: `core/` (`assistant/`, `scripts/init-assistant.sh`), `runtime/` (`Dockerfile`, `.dockerignore`, `docker-compose.yml`, `entrypoint.sh`) e `clients/macos/` (`AukaiApp/`, `build-macos-app.sh`) (`repo-restructure`: `BR-01`, `BR-03`, `BR-06`).
+- `runtime/docker-compose.yml` passa a declarar explicitamente `name: aukai` e `build: { context: .., dockerfile: runtime/Dockerfile }`, preservando o nome do volume persistente `aukai_aukai-data` sem migração de dados (`repo-restructure`: `BR-02`, `BR-04`).
+- `clients/macos/build-macos-app.sh` e `RuntimeManager` atualizados para empacotar e resolver a nova árvore limpa dentro de `dist/Aukai.app/Contents/Resources/runtime/` (`repo-restructure`: `BR-02`, `BR-03`).
+- Suítes de verificação (`tests/verify-assistant.sh`, `tests/verify-container.sh`, `tests/verify-macos-app.sh`, `tests/behavior/lib/harness.sh`), `README.md` e `wiki/` atualizados para os novos caminhos (`repo-restructure`: `BR-02`, `BR-05`).
+
 ## [1.0.0] - 2026-12-18
 
 ### Added

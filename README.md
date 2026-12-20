@@ -10,7 +10,7 @@ Baixe a versão mais recente do aplicativo nativo para **macOS 13+** (Apple Sili
 
 - **[Baixar Aukai para macOS (última release)](https://github.com/whitesnowland/aukai/releases/latest)**
 
-> Prefere compilar localmente? Execute `./scripts/build-macos-app.sh` e abra `dist/Aukai.app`. Consulte detalhes na página [App macOS Nativo (`Aukai.app`)](wiki/app-macos.md).
+> Prefere compilar localmente? Execute `./clients/macos/build-macos-app.sh` e abra `dist/Aukai.app`. Consulte detalhes na página [App macOS Nativo (`Aukai.app`)](wiki/app-macos.md).
 
 Na primeira abertura, o `Aukai.app` detecta seu runtime de container (ou instala o **Colima** automaticamente via Homebrew), constrói a imagem do assistente e inicia o terminal dedicado com login e onboarding automáticos.
 

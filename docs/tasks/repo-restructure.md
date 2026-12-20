@@ -2,7 +2,7 @@
 
 - **Slug:** `repo-restructure`
 - **Spec:** `docs/specs/repo-restructure.md`
-- **Status:** `working`
+- **Status:** `implemented`
 - **Date:** `2026-12-20`
 - **Owner:** `whitesnowlandme@gmail.com`
 
@@ -127,7 +127,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-04`
 - **Layer:** `Docs`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-03`
 - **Spec Reference:** `BR-05`, `Scenario 4` em `docs/specs/repo-restructure.md`
 
@@ -136,8 +136,8 @@ flowchart LR
 - Atualizar `CHANGELOG.md` registrando a reestruturação modular (`[Unreleased]` ou `1.1.0` conforme release).
 
 **Definition of Done (DoD):**
-- [ ] Todos os comandos e caminhos em `README.md` e `wiki/*.md` correspondem exatamente à nova árvore (`core/`, `runtime/`, `clients/macos/`).
-- [ ] `CHANGELOG.md` atualizado com a entrega de `repo-restructure`.
+- [x] Todos os comandos e caminhos em `README.md` e `wiki/*.md` correspondem exatamente à nova árvore (`core/`, `runtime/`, `clients/macos/`).
+- [x] `CHANGELOG.md` atualizado com a entrega de `repo-restructure`.
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
