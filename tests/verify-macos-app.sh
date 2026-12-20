@@ -3,8 +3,8 @@ set -eu
 
 SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 REPO_ROOT=$(CDPATH='' cd -- "$SCRIPT_DIR/.." && pwd)
-PACKAGE_DIR="$REPO_ROOT/macos/AukaiApp"
-BUILD_SCRIPT="$REPO_ROOT/scripts/build-macos-app.sh"
+PACKAGE_DIR="$REPO_ROOT/clients/macos/AukaiApp"
+BUILD_SCRIPT="$REPO_ROOT/clients/macos/build-macos-app.sh"
 APP_BUNDLE="$REPO_ROOT/dist/Aukai.app"
 RUNTIME_DIR="$APP_BUNDLE/Contents/Resources/runtime"
 
@@ -38,12 +38,12 @@ assert_exec() {
 }
 
 test_build_script_and_unit_tests() {
-  assert_exec "$BUILD_SCRIPT" "scripts/build-macos-app.sh possui permissao de execucao"
+  assert_exec "$BUILD_SCRIPT" "clients/macos/build-macos-app.sh possui permissao de execucao"
 
   if sh -n "$BUILD_SCRIPT"; then
-    pass "scripts/build-macos-app.sh valido sintaticamente (sh -n)"
+    pass "clients/macos/build-macos-app.sh valido sintaticamente (sh -n)"
   else
-    fail "scripts/build-macos-app.sh contem erro de sintaxe"
+    fail "clients/macos/build-macos-app.sh contem erro de sintaxe"
   fi
 
   dev_dir=$(xcode-select -p 2>/dev/null || true)
@@ -81,14 +81,15 @@ test_standalone_bundle() {
   fi
 
   # Valida todos os artefatos de runtime standalone (BR-05)
-  assert_file "$RUNTIME_DIR/Dockerfile" "runtime/Dockerfile embutido no bundle"
-  assert_file "$RUNTIME_DIR/.dockerignore" "runtime/.dockerignore embutido no bundle"
-  assert_file "$RUNTIME_DIR/docker-compose.yml" "runtime/docker-compose.yml embutido no bundle"
-  assert_file "$RUNTIME_DIR/assistant/AGENTS.md" "runtime/assistant/AGENTS.md embutido no bundle"
-  assert_file "$RUNTIME_DIR/assistant/soul.md" "runtime/assistant/soul.md embutido no bundle"
-  assert_file "$RUNTIME_DIR/assistant/memory.md" "runtime/assistant/memory.md embutido no bundle"
-  assert_exec "$RUNTIME_DIR/scripts/init-assistant.sh" "runtime/scripts/init-assistant.sh executavel no bundle"
-  assert_exec "$RUNTIME_DIR/docker/entrypoint.sh" "runtime/docker/entrypoint.sh executavel no bundle"
+  assert_file "$RUNTIME_DIR/.dockerignore" "contexto .dockerignore embutido no bundle"
+  assert_file "$RUNTIME_DIR/runtime/Dockerfile" "runtime/Dockerfile embutido no bundle"
+  assert_file "$RUNTIME_DIR/runtime/.dockerignore" "runtime/.dockerignore embutido no bundle"
+  assert_file "$RUNTIME_DIR/runtime/docker-compose.yml" "runtime/docker-compose.yml embutido no bundle"
+  assert_file "$RUNTIME_DIR/core/assistant/AGENTS.md" "core/assistant/AGENTS.md embutido no bundle"
+  assert_file "$RUNTIME_DIR/core/assistant/soul.md" "core/assistant/soul.md embutido no bundle"
+  assert_file "$RUNTIME_DIR/core/assistant/memory.md" "core/assistant/memory.md embutido no bundle"
+  assert_exec "$RUNTIME_DIR/core/scripts/init-assistant.sh" "core/scripts/init-assistant.sh executavel no bundle"
+  assert_exec "$RUNTIME_DIR/runtime/entrypoint.sh" "runtime/entrypoint.sh executavel no bundle"
 }
 
 main() {

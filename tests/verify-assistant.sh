@@ -3,8 +3,8 @@ set -eu
 
 SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 REPO_ROOT=$(CDPATH='' cd -- "$SCRIPT_DIR/.." && pwd)
-ASSISTANT_DIR="$REPO_ROOT/assistant"
-INIT_SCRIPT="$REPO_ROOT/scripts/init-assistant.sh"
+ASSISTANT_DIR="$REPO_ROOT/core/assistant"
+INIT_SCRIPT="$REPO_ROOT/core/scripts/init-assistant.sh"
 MAX_RULES_BYTES=24000
 
 TMP_DIR=""
@@ -58,17 +58,17 @@ assert_grep() {
 }
 
 test_canonical_structure() {
-  assert_dir "$ASSISTANT_DIR" "diretorio assistant/ existe"
-  assert_dir "$ASSISTANT_DIR/memory" "subpasta assistant/memory/ existe"
-  assert_file "$ASSISTANT_DIR/AGENTS.md" "assistant/AGENTS.md existe"
-  assert_file "$ASSISTANT_DIR/soul.md" "assistant/soul.md existe"
-  assert_file "$ASSISTANT_DIR/memory.md" "assistant/memory.md existe"
-  assert_file "$INIT_SCRIPT" "scripts/init-assistant.sh existe"
+  assert_dir "$ASSISTANT_DIR" "diretorio core/assistant/ existe"
+  assert_dir "$ASSISTANT_DIR/memory" "subpasta core/assistant/memory/ existe"
+  assert_file "$ASSISTANT_DIR/AGENTS.md" "core/assistant/AGENTS.md existe"
+  assert_file "$ASSISTANT_DIR/soul.md" "core/assistant/soul.md existe"
+  assert_file "$ASSISTANT_DIR/memory.md" "core/assistant/memory.md existe"
+  assert_file "$INIT_SCRIPT" "core/scripts/init-assistant.sh existe"
 
   if [ -x "$INIT_SCRIPT" ]; then
-    pass "scripts/init-assistant.sh possui permissao de execucao"
+    pass "core/scripts/init-assistant.sh possui permissao de execucao"
   else
-    fail "scripts/init-assistant.sh nao possui permissao de execucao"
+    fail "core/scripts/init-assistant.sh nao possui permissao de execucao"
   fi
 }
 

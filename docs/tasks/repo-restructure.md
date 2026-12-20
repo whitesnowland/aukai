@@ -105,7 +105,7 @@ flowchart LR
 
 - **Subtask ID:** `TASK-03`
 - **Layer:** `Tests`
-- **Status:** `pending`
+- **Status:** `implemented`
 - **Depends On:** `TASK-02`
 - **Spec Reference:** `BR-02`, `BR-04`, `Scenario 2`, `Scenario 3` em `docs/specs/repo-restructure.md`
 
@@ -114,9 +114,9 @@ flowchart LR
 - Executar as 3 suítes automatizadas completas (`verify-assistant.sh`, `verify-container.sh`, `verify-macos-app.sh`) garantindo 100% de aprovação.
 
 **Definition of Done (DoD):**
-- [ ] `./tests/verify-assistant.sh` passa 100%.
-- [ ] `./tests/verify-container.sh` passa 100% (incluindo testes reais de container no Colima).
-- [ ] `./tests/verify-macos-app.sh` passa 100% (incluindo `swift test` e bundle standalone `dist/Aukai.app`).
+- [x] `./tests/verify-assistant.sh` passa 100%.
+- [x] `./tests/verify-container.sh` passa 100% (incluindo testes reais de container no Colima).
+- [x] `./tests/verify-macos-app.sh` passa 100% (incluindo `swift test` e bundle standalone `dist/Aukai.app`).
 
 **Review Notes:**
 - *(Vazio até ser revisado.)*
