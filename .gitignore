@@ -1,4 +1,2 @@
 .DS_Store
-dist/
-clients/macos/AukaiApp/.build/
-clients/macos/AukaiApp/.swiftpm/
+icons/

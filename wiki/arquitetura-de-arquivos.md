@@ -26,32 +26,39 @@ A persistência do Aukai foi projetada para ser simples, modular e 100% legível
 
 ---
 
-## 2. Estrutura do Repositório
+## 2. Organização Multi-Repo do Ecossistema
 
-O repositório é organizado em três domínios independentes (`core/`, `runtime/` e `clients/`), preparados para evolução modular e futura separação em repositórios dedicados (*multi-repo*):
+O ecossistema **Aukai** é dividido em **4 repositórios independentes**, cada um com ciclo de versionamento próprio:
 
 ```text
-aukai/
-├── core/                        # Núcleo do assistente (agnóstico de container e cliente)
-│   ├── assistant/               # Template canônico distribuído (AGENTS.md, soul.md, memory.md, memory/)
-│   └── scripts/                 # Script não-destrutivo de inicialização (init-assistant.sh)
-├── runtime/                     # Ambiente de execução isolado em container
-│   ├── Dockerfile               # Imagem Linux com Antigravity CLI (agy) e usuário não-root
-│   ├── .dockerignore            # Exclusões de contexto de build
-│   ├── docker-compose.yml       # Orquestração padrão (name: aukai, volume nomeado único aukai-data)
-│   ├── docker-compose.tailscale.yml # Overlay opcional de Sidecar Tailscale para acesso remoto privado
-│   ├── entrypoint.sh            # Validação de volume, bootstrap, AGENTS.md e sincronização de runtime/skills
-│   └── skills/                  # Skills específicas do ambiente de container (injetadas em .agents/skills/)
-│       └── tailscale-setup/     # Guia sob demanda de acesso remoto privado com Tailscale (Sidecar)
-├── clients/                     # Interfaces de cliente separadas por plataforma
-│   └── macos/
-│       ├── AukaiApp/            # Código-fonte do app macOS nativo (Swift + SwiftUI + SwiftTerm)
-│       │   ├── Sources/AukaiCore/    # Detecção de runtime, Colima/Docker, build, login e cleanup
-│       │   ├── Sources/AukaiApp/     # Interface SwiftUI e terminal PTY dedicado (SwiftTerm)
-│       │   └── Tests/AukaiCoreTests/ # Testes unitários Swift Testing cobrindo os cenários do app
-│       └── build-macos-app.sh   # Empacotamento standalone do dist/Aukai.app
-├── tests/                       # Suítes automatizadas (core, container, macOS app e comportamentais)
-└── wiki/                        # Documentação completa do projeto
+whitesnowland/
+├── aukai/                       # Repositório Hub (documentação central, wiki/, Stoat Framework e releases)
+│   ├── README.md
+│   ├── wiki/
+│   ├── docs/
+│   └── template/
+│
+├── aukai-core/                  # Núcleo agnóstico do assistente (funciona local sem container)
+│   ├── assistant/               # Template canônico (AGENTS.md, soul.md, memory.md, memory/)
+│   ├── scripts/                 # Script não-destrutivo de inicialização (init-assistant.sh)
+│   ├── tests/                   # Suíte estática (verify-assistant.sh) e comportamental (behavior/)
+│   └── docs/ / template/
+│
+├── aukai-runtime/               # Ambiente de execução isolado em container Docker
+│   ├── Dockerfile               # Imagem Linux não-root com agy (consome aukai-core via ARG AUKAI_CORE_REF)
+│   ├── .dockerignore
+│   ├── docker-compose.yml       # Orquestração padrão (name: aukai, volume aukai-data)
+│   ├── docker-compose.tailscale.yml # Overlay opcional de Sidecar Tailscale
+│   ├── entrypoint.sh            # Validação de volume, bootstrap, AGENTS.md e sync de skills/
+│   ├── skills/                  # Skills de ambiente (ex.: tailscale-setup/SKILL.md)
+│   ├── tests/                   # Suíte de container (verify-container.sh)
+│   └── docs/ / template/
+│
+└── aukai-macos/                 # Cliente nativo macOS (em construção — base v1.0.0 Swift + SwiftUI + SwiftTerm)
+    ├── AukaiApp/                # Pacote SwiftPM (AukaiCore, AukaiApp, AukaiCoreTests)
+    ├── build-macos-app.sh       # Empacotamento standalone do Aukai.app
+    ├── tests/                   # Suíte do app macOS (verify-macos-app.sh)
+    └── docs/ / template/
 ```
 
 ---

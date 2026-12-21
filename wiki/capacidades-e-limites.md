@@ -11,7 +11,7 @@ Esta página resume o que o Aukai entrega hoje e quais limites são mantidos int
 - **Retomar contexto automaticamente:** ao limpar a conversa, abrir um novo contexto ou recriar o container, carrega `soul.md` e `memory.md` sem perder o histórico salvo.
 - **Capturar memórias sem atrito:** salva informações relevantes silenciosamente e confirma de forma reativa quando você pede explicitamente para anotar algo.
 - **Gerenciar memórias por linguagem natural:** permite consultar, corrigir ou remover qualquer registro da memória ou da persona apenas conversando.
-- **Executar de forma isolada ou local:** roda via aplicativo macOS nativo (`Aukai.app`), container Docker/Colima com volume persistente (`aukai-data`) ou workspace local no Antigravity Desktop/CLI.
+- **Executar de forma isolada ou local:** roda via qualquer [interface cliente do Aukai](interfaces.md), container Docker/Colima (`aukai-runtime`) com volume persistente (`aukai-data`) ou workspace local (`aukai-core`) no Antigravity Desktop/CLI.
 
 ---
 

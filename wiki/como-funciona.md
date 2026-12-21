@@ -6,8 +6,8 @@ O **Aukai** atua como uma camada declarativa (`AGENTS.md`) sobre o ambiente ofic
 
 ```mermaid
 flowchart LR
-    U["Usuário"] --> M["Aukai.app (macOS) / Terminal / Antigravity Desktop"]
-    M --> C["Runtime (Container Docker/Colima ou Workspace Local)"]
+    U["Usuário"] --> M["Interface Aukai (macOS / Mobile / Web / Terminal)"]
+    M --> C["Runtime (aukai-runtime em Container ou Workspace Local)"]
     C --> A["Antigravity CLI / Desktop + AGENTS.md"]
     A --> S["soul.md (Alma e Persona)"]
     A --> I["memory.md (Índice Centralizador)"]
