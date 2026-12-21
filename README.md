@@ -10,7 +10,7 @@ O projeto **Aukai** é organizado em **4 repositórios independentes** para perm
 
 | Repositório | Papel |
 | :--- | :--- |
-| **[`aukai`](https://github.com/whitesnowland/aukai)** *(este repo)* | Hub do projeto: documentação central (`wiki/`), governança (**Stoat Framework** em `docs/` e `template/`), roadmap e links de releases. |
+| **[`aukai`](https://github.com/whitesnowland/aukai)** *(este repo)* | Hub do projeto: documentação central (`wiki/`), governança (**Stoat Framework `v2.0.0`** em `docs/`), roadmap e links de releases. |
 | **[`aukai-core`](https://github.com/whitesnowland/aukai-core)** | Núcleo agnóstico do assistente (`AGENTS.md`, `soul.md`, `memory.md`, `memory/`, `init-assistant.sh` e testes). Funciona localmente sem container. |
 | **[`aukai-runtime`](https://github.com/whitesnowland/aukai-runtime)** | Ambiente de execução isolado em container Docker (Linux/VPS, Windows/WSL2, macOS) com volume persistente `aukai-data`, overlay opcional de Sidecar Tailscale e skills de ambiente. Consome `aukai-core` via `ARG AUKAI_CORE_REF`. |
 | **[`aukai-macos`](https://github.com/whitesnowland/aukai-macos)** *(em construção)* | Cliente nativo macOS (`Aukai.app` em Swift + SwiftUI + SwiftTerm), primeiro de futuros clientes (`aukai-web`, `aukai-ios`, etc.). |

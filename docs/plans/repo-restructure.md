@@ -1,18 +1,18 @@
-# Task Breakdown: Reestruturação Modular do Repositório (Pronto para Multi-Repo)
+# Implementation Plan: Modular Repository Restructure (Multi-Repo Ready)
 
 - **Slug:** `repo-restructure`
 - **Spec:** `docs/specs/repo-restructure.md`
-- **Status:** `done`
+- **Status:** `verified`
 - **Date:** `2026-12-20`
 - **Owner:** `whitesnowlandme@gmail.com`
 
 ---
 
-## 1. Visão Geral de Engenharia
+## 1. Engineering Overview
 
 Reorganizar o repositório **Aukai** em três diretórios de domínio desacoplados — `core/`, `runtime/` e `clients/macos/` — preservando integralmente todos os contratos das versões `v0.1.0`, `v0.2.0` e `v1.0.0`, o volume persistente `aukai_aukai-data` e a prontidão para extração futura em repositórios separados (*multi-repo*).
 
-### Mapa de Movimentação
+### File Movement Map
 - `assistant/` → `core/assistant/`
 - `scripts/init-assistant.sh` → `core/scripts/init-assistant.sh`
 - `Dockerfile` → `runtime/Dockerfile`
@@ -22,21 +22,18 @@ Reorganizar o repositório **Aukai** em três diretórios de domínio desacoplad
 - `macos/AukaiApp/` → `clients/macos/AukaiApp/`
 - `scripts/build-macos-app.sh` → `clients/macos/build-macos-app.sh`
 
-### Detalhe Crítico do Contexto Docker (`BR-02`, `BR-04`)
+### Critical Docker Context Detail (`BR-02`, `BR-04`)
 - No repositório, `runtime/docker-compose.yml` usa `name: aukai` e `build: { context: .., dockerfile: runtime/Dockerfile }`, enquanto `runtime/Dockerfile` copia `core/assistant/`, `core/scripts/init-assistant.sh` e `runtime/entrypoint.sh`.
 - No bundle standalone `dist/Aukai.app/Contents/Resources/runtime/`, `clients/macos/build-macos-app.sh` espelha essa mesma subárvore limpa (`core/assistant/`, `core/scripts/init-assistant.sh`, `runtime/Dockerfile`, `runtime/entrypoint.sh`, `runtime/docker-compose.yml`, `.dockerignore` na raiz do contexto), mantendo o `Dockerfile` 100% idêntico nos dois ambientes!
 
 ## 2. Layer Stack
 
-```mermaid
-block-beta
-columns 1
-
-docs["Docs — TASK-04: Atualizar README, wiki/ e CHANGELOG.md (Depends on: TASK-03)"]
-tests["Tests — TASK-03: Atualizar suítes tests/ e validar regressão zero (Depends on: TASK-02)"]
-service["Service — TASK-02: Atualizar caminhos em runtime/, core/ e clients/macos/ (Depends on: TASK-01)"]
-infra["Infra — TASK-01: Mover arquivos para core/, runtime/, clients/macos/ e atualizar .gitignore (Depends on: None)"]
-```
+| Layer | Tasks | Responsibility | Depends On |
+| :--- | :--- | :--- | :--- |
+| `Docs` | `TASK-04` | Atualizar `README`, `wiki/` e `CHANGELOG.md` | `TASK-03` |
+| `Tests` | `TASK-03` | Atualizar suítes `tests/` e validar regressão zero | `TASK-02` |
+| `Service` | `TASK-02` | Atualizar caminhos em `runtime/`, `core/` e `clients/macos/` | `TASK-01` |
+| `Infra` | `TASK-01` | Mover arquivos para `core/`, `runtime/`, `clients/macos/` e atualizar `.gitignore` | `None` |
 
 ## 3. Implementation Flow
 
@@ -47,13 +44,13 @@ flowchart LR
     T3 --> T4["TASK-04 (Docs)"]
 ```
 
-## 4. Subtasks
+## 4. Tasks
 
-### TASK-01 — Movimentação para `core/`, `runtime/`, `clients/macos/` e `.gitignore`
+### TASK-01 — Move Files to `core/`, `runtime/`, `clients/macos/`, and Update `.gitignore`
 
-- **Subtask ID:** `TASK-01`
+- **Task ID:** `TASK-01`
 - **Layer:** `Infra`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `None`
 - **Spec Reference:** `BR-01`, `BR-03`, `BR-06`, `Scenario 1` em `docs/specs/repo-restructure.md`
 
@@ -76,11 +73,11 @@ flowchart LR
 
 ---
 
-### TASK-02 — Atualização de caminhos em `core/`, `runtime/` e `clients/macos/`
+### TASK-02 — Update Internal Paths in `core/`, `runtime/`, and `clients/macos/`
 
-- **Subtask ID:** `TASK-02`
+- **Task ID:** `TASK-02`
 - **Layer:** `Service`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-01`
 - **Spec Reference:** `BR-02`, `BR-03`, `BR-04`, `Scenario 3` em `docs/specs/repo-restructure.md`
 
@@ -101,11 +98,11 @@ flowchart LR
 
 ---
 
-### TASK-03 — Atualização das suítes de verificação (`tests/`) e regressão zero
+### TASK-03 — Update Verification Suites (`tests/`) and Validate Zero Regression
 
-- **Subtask ID:** `TASK-03`
+- **Task ID:** `TASK-03`
 - **Layer:** `Tests`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-02`
 - **Spec Reference:** `BR-02`, `BR-04`, `Scenario 2`, `Scenario 3` em `docs/specs/repo-restructure.md`
 
@@ -123,11 +120,11 @@ flowchart LR
 
 ---
 
-### TASK-04 — Atualização de `README.md`, `wiki/` e `CHANGELOG.md`
+### TASK-04 — Update `README.md`, `wiki/`, and `CHANGELOG.md`
 
-- **Subtask ID:** `TASK-04`
+- **Task ID:** `TASK-04`
 - **Layer:** `Docs`
-- **Status:** `implemented`
+- **Status:** `verified`
 - **Depends On:** `TASK-03`
 - **Spec Reference:** `BR-05`, `Scenario 4` em `docs/specs/repo-restructure.md`
 
@@ -144,7 +141,9 @@ flowchart LR
 
 ---
 
-## 5. Plano de Verificação
+## 5. Verification Plan
+
+- **Prerequisites / Environment:** `None` (além dos pré-requisitos globais do ambiente Docker/Colima e Swift Toolchain).
 
 ```bash
 ./tests/verify-assistant.sh
@@ -154,7 +153,7 @@ flowchart LR
 
 ## 6. Verification
 
-> Auditoria independente inspecionando código, camadas, testes e cenários BDD. Subtasks mudam para `verified` na aprovação; a spec transiciona para `done` na aprovação (ou `rejected` na falha).
+> Auditoria independente inspecionando código, camadas, testes e cenários BDD. Tasks mudam para `verified` na aprovação; a spec transiciona para `done` na aprovação (ou `rejected` na falha).
 
 - [x] Todos os cenários BDD em `docs/specs/repo-restructure.md` passaram.
 - [x] Nenhum comportamento não intencional ou violação da spec foi introduzido.

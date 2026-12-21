@@ -1,4 +1,4 @@
-# Reestruturação Modular do Repositório (Pronto para Multi-Repo)
+# Modular Repository Restructure (Multi-Repo Ready)
 
 - **Slug:** `repo-restructure`
 - **Status:** `done`
@@ -8,13 +8,13 @@
 
 ---
 
-## 1. Contexto e Objetivo
+## 1. Context and Objective
 
 Reorganizar a estrutura de pastas do repositório **Aukai** em três domínios claramente desacoplados — **`core/`** (núcleo agnóstico do assistente), **`runtime/`** (execução isolada em container) e **`clients/`** (interfaces clientes, iniciando por `clients/macos/`) — antes de implementar novas features como guia de Tailscale, fluxo de login amigável e interface própria de conversa.
 
 Essa separação facilita a manutenção independente de cada camada, prepara o projeto para rodar o container em qualquer host (macOS, Linux, VPS ou Windows/WSL2 conectado via Tailscale) enquanto clientes distintos se conectam a ele, e deixa cada módulo pronto para extração futura em repositórios separados (*multi-repo*) sem refatorações disruptivas.
 
-## 2. Escopo
+## 2. Scope
 
 ### In Scope
 - Reorganização das pastas raiz do projeto para a estrutura modular canônica:
@@ -45,7 +45,7 @@ Essa separação facilita a manutenção independente de cada camada, prepara o 
 - Alteração comportamental do assistente (`AGENTS.md`, `soul.md`, `memory.md`), da interface macOS ou do fluxo de login.
 - Inclusão ou publicação dos arquivos exploratórios de ícones (`icons/`).
 
-## 3. Regras de Negócio e Casos de Borda
+## 3. Business Rules and Edge Cases
 
 - **`[BR-01]` Separação em Três Domínios (`core/`, `runtime/`, `clients/`):** Todo artefato do núcleo do assistente deve residir em `core/`, todo artefato de containerização deve residir em `runtime/` e toda interface cliente deve residir em `clients/<plataforma>/`.
 - **`[BR-02]` Zero Regressão Funcional:** Todas as funcionalidades entregues nas versões `v0.1.0`, `v0.2.0` e `v1.0.0` (workspace local, container Docker/Colima, app macOS standalone `dist/Aukai.app` e suítes de testes) devem continuar funcionando integralmente após a movimentação dos arquivos.
@@ -54,13 +54,13 @@ Essa separação facilita a manutenção independente de cada camada, prepara o 
 - **`[BR-05]` Documentação Sincronizada:** `README.md`, todas as páginas impactadas em `wiki/` (especialmente `arquitetura-de-arquivos.md`, `app-macos.md`, `container-docker.md` e `workspace-local.md`) e `CHANGELOG.md` devem refletir exatamente os novos caminhos e comandos executáveis.
 - **`[BR-06]` Higiene de Workspace:** Artefatos de build (`dist/`, `clients/macos/AukaiApp/.build/`) devem permanecer ignorados em `.gitignore`, e arquivos locais exploratórios (como `icons/`) não devem ser alterados nem adicionados ao versionamento.
 
-## 4. Requisitos Não-Funcionais e Restrições
+## 4. Non-Functional Requirements and Constraints
 
 - **Clareza e Descoberta:** Qualquer desenvolvedor ou colaborador deve identificar imediatamente onde fica o núcleo (`core/`), o runtime de container (`runtime/`) e cada interface (`clients/`).
 - **Portabilidade de Build:** O `Dockerfile` e o `docker-compose.yml` dentro de `runtime/` devem construir corretamente tanto a partir da raiz do repositório quanto dentro do bundle standalone `dist/Aukai.app/Contents/Resources/runtime/`.
 - **Sem Breaking Changes Silenciosas:** Nenhum script ou teste deve falhar silenciosamente por caminho relativo antigo (`assistant/`, `docker/`, `macos/`, `scripts/`).
 
-## 5. Critérios de Aceite (BDD / Gherkin)
+## 5. Acceptance Criteria (BDD / Gherkin)
 
 - **Scenario 1 (Estrutura modular canônica presente e limpa):**
   - **Given** a reestruturação foi aplicada ao repositório
@@ -82,7 +82,7 @@ Essa separação facilita a manutenção independente de cada camada, prepara o 
   - **When** os comandos documentados em `README.md` e `wiki/*.md` são verificados contra a árvore do repositório
   - **Then** todos os caminhos e comandos referenciados existem exatamente nas novas localizações (`core/`, `runtime/`, `clients/macos/`).
 
-## 6. Decisões e Referências
+## 6. Decisions and References
 
 - **Decisões Registradas:**
   - Adotar primeiro a reestruturação modular dentro do repositório atual (`core/`, `runtime/`, `clients/macos/`) por ser mais simples agora e deixar o projeto 100% pronto para extração *multi-repo* quando a segunda interface (ex.: Web/VPS via Tailscale) for iniciada.

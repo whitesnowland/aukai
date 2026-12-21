@@ -32,17 +32,16 @@ O ecossistema **Aukai** é dividido em **4 repositórios independentes**, cada u
 
 ```text
 whitesnowland/
-├── aukai/                       # Repositório Hub (documentação central, wiki/, Stoat Framework e releases)
+├── aukai/                       # Repositório Hub (documentação central, wiki/, Stoat Framework v2.0.0 e releases)
 │   ├── README.md
 │   ├── wiki/
-│   ├── docs/
-│   └── template/
+│   └── docs/                    # Stoat Framework (guides/, templates/, examples/, specs/, plans/)
 │
 ├── aukai-core/                  # Núcleo agnóstico do assistente (funciona local sem container)
 │   ├── assistant/               # Template canônico (AGENTS.md, soul.md, memory.md, memory/)
 │   ├── scripts/                 # Script não-destrutivo de inicialização (init-assistant.sh)
 │   ├── tests/                   # Suíte estática (verify-assistant.sh) e comportamental (behavior/)
-│   └── docs/ / template/
+│   └── docs/
 │
 ├── aukai-runtime/               # Ambiente de execução isolado em container Docker
 │   ├── Dockerfile               # Imagem Linux não-root com agy (consome aukai-core via ARG AUKAI_CORE_REF)
@@ -52,13 +51,13 @@ whitesnowland/
 │   ├── entrypoint.sh            # Validação de volume, bootstrap, AGENTS.md e sync de skills/
 │   ├── skills/                  # Skills de ambiente (ex.: tailscale-setup/SKILL.md)
 │   ├── tests/                   # Suíte de container (verify-container.sh)
-│   └── docs/ / template/
+│   └── docs/
 │
 └── aukai-macos/                 # Cliente nativo macOS (em construção — base v1.0.0 Swift + SwiftUI + SwiftTerm)
     ├── AukaiApp/                # Pacote SwiftPM (AukaiCore, AukaiApp, AukaiCoreTests)
     ├── build-macos-app.sh       # Empacotamento standalone do Aukai.app
     ├── tests/                   # Suíte do app macOS (verify-macos-app.sh)
-    └── docs/ / template/
+    └── docs/
 ```
 
 ---
