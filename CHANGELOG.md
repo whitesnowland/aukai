@@ -7,7 +7,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e es
 ## [Unreleased]
 
 ### Changed
-- Migração para arquitetura **multi-repo**: este repositório (`whitesnowland/aukai`) passa a atuar exclusivamente como hub centralizador de documentação (`README.md`, `wiki/`), governança (**Stoat Framework** em `docs/` e `template/`) e histórico de releases, extraindo o código para os repositórios independentes `aukai-core`, `aukai-runtime` e `aukai-macos`.
+- Migração para arquitetura **multi-repo**: este repositório (`whitesnowland/aukai`) passa a atuar exclusivamente como hub centralizador de documentação (`README.md`, `wiki/`), governança (**Stoat Framework `v2.0.0`** em `docs/`, incluindo `docs/guides/` e `docs/templates/`) e histórico de releases, extraindo o código para os repositórios independentes `aukai-core`, `aukai-runtime` e `aukai-macos`.
 - Substituição da página específica de macOS na wiki por [`wiki/interfaces.md`](wiki/interfaces.md), definindo um contrato agnóstico e modular comum a todas as interfaces clientes do Aukai.
 
 ### Added
