@@ -87,4 +87,4 @@ Essa separação facilita a manutenção independente de cada camada, prepara o 
 - **Decisões Registradas:**
   - Adotar primeiro a reestruturação modular dentro do repositório atual (`core/`, `runtime/`, `clients/macos/`) por ser mais simples agora e deixar o projeto 100% pronto para extração *multi-repo* quando a segunda interface (ex.: Web/VPS via Tailscale) for iniciada.
   - Manter `icons/` fora do escopo desta reestruturação e fora do versionamento.
-- **Referências:** [`docs/specs/personal-assistant-core.md`](personal-assistant-core.md) · [`docs/specs/docker-runtime.md`](docker-runtime.md) · [`docs/specs/macos-native-app.md`](macos-native-app.md) · [`docs/framework.md`](../framework.md).
+- **Referências:** [`docs/specs/personal-assistant-core.md`](personal-assistant-core.md) · [`docs/specs/docker-runtime.md`](docker-runtime.md) · [`docs/specs/macos-native-app.md`](macos-native-app.md) · [`docs/guides/framework.md`](../guides/framework.md).

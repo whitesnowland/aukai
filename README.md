@@ -19,11 +19,7 @@ O projeto **Aukai** é organizado em **4 repositórios independentes** para perm
 
 ## Download — App macOS Nativo (`Aukai.app`)
 
-Baixe a versão mais recente do aplicativo nativo para **macOS 13+** (Apple Silicon e Intel):
-
-- **[Baixar Aukai para macOS (última release)](https://github.com/whitesnowland/aukai/releases/latest)**
-
-Na primeira abertura, o `Aukai.app` detecta seu runtime de container (ou instala o **Colima** automaticamente via Homebrew), constrói a imagem do assistente e inicia o terminal dedicado com login e onboarding automáticos.
+> **Em preparação:** A release empacotada do aplicativo nativo para **macOS 13+** (Apple Silicon e Intel) será publicada assim que a evolução da interface em [`whitesnowland/aukai-macos`](https://github.com/whitesnowland/aukai-macos) for concluída. Enquanto isso, é possível executar o Aukai via [`aukai-runtime`](https://github.com/whitesnowland/aukai-runtime) (Docker/Colima) ou [`aukai-core`](https://github.com/whitesnowland/aukai-core) (workspace local).
 
 ---
 
