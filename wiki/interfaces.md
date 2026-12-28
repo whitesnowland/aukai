@@ -36,15 +36,18 @@ flowchart LR
     R --> C["aukai-core (AGENTS.md + soul.md + memory/)"]
 ```
 
+> Veja o contrato técnico completo da ponte HTTP + WebSocket em **[Comunicação ACP](comunicacao-acp.md)**.
+
 ---
 
 ## Implementações de Interface
 
 Cada plataforma mantém seu próprio repositório dedicado para evoluir de forma independente seguindo este mesmo contrato:
 
-| Interface | Repositório | Status |
+| Interface | Repositório / Pasta | Versão / Status |
 | :--- | :--- | :--- |
-| **macOS Nativo (`Aukai.app`)** | [`whitesnowland/aukai-macos`](https://github.com/whitesnowland/aukai-macos) | Em construção *(base `v1.0.0` em Swift + SwiftUI + SwiftTerm)* |
+| **Windows Nativo (`Aukai.exe`)** | [`whitesnowland/aukai-windows`](https://github.com/whitesnowland/aukai-windows) | `v0.2.0` *(WinUI 3 + .NET 8 + Windows App SDK 1.7, pronto para MSIX/Store)* |
+| **macOS Nativo (`Aukai.app`)** | [`whitesnowland/aukai-macos`](https://github.com/whitesnowland/aukai-macos) | `1.0.0` *(base Swift + SwiftUI + SwiftTerm; evolução ACP em preparação)* |
 | **Futuras interfaces (Web, iOS, Android, etc.)** | `whitesnowland/aukai-*` | Planejado *(mesmo contrato modular sobre `aukai-runtime`)* |
 
 ---

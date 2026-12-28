@@ -6,13 +6,15 @@ O **Aukai** atua como uma camada declarativa (`AGENTS.md`) sobre o ambiente ofic
 
 ```mermaid
 flowchart LR
-    U["Usuário"] --> M["Interface Aukai (macOS / Mobile / Web / Terminal)"]
-    M --> C["Runtime (aukai-runtime em Container ou Workspace Local)"]
-    C --> A["Antigravity CLI / Desktop + AGENTS.md"]
+    U["Usuário"] --> M["Interface Aukai (Windows / macOS / Mobile / Web / Terminal)"]
+    M -->|"ACP (WebSocket) ou PTY"| C["Runtime (aukai-runtime em Container ou Workspace Local)"]
+    C --> A["Antigravity CLI (agy / agy acp) ou Desktop + AGENTS.md"]
     A --> S["soul.md (Alma e Persona)"]
     A --> I["memory.md (Índice Centralizador)"]
     I --> T["memory/[assunto].md (Memórias Temáticas)"]
 ```
+
+> Para entender em detalhes como as interfaces gráficas se comunicam com o runtime, veja **[Comunicação ACP (Agent Client Protocol)](comunicacao-acp.md)**.
 
 ---
 

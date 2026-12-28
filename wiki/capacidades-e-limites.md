@@ -1,6 +1,6 @@
-# Capacidades e Limites (`v1.0.0`)
+# Capacidades e Limites
 
-Esta página resume o que o Aukai entrega hoje e quais limites são mantidos intencionalmente nesta versão.
+Esta página resume o que o ecossistema **Aukai** entrega atualmente e quais limites são mantidos intencionalmente.
 
 ---
 
@@ -11,18 +11,17 @@ Esta página resume o que o Aukai entrega hoje e quais limites são mantidos int
 - **Retomar contexto automaticamente:** ao limpar a conversa, abrir um novo contexto ou recriar o container, carrega `soul.md` e `memory.md` sem perder o histórico salvo.
 - **Capturar memórias sem atrito:** salva informações relevantes silenciosamente e confirma de forma reativa quando você pede explicitamente para anotar algo.
 - **Gerenciar memórias por linguagem natural:** permite consultar, corrigir ou remover qualquer registro da memória ou da persona apenas conversando.
-- **Executar de forma isolada ou local:** roda via qualquer [interface cliente do Aukai](interfaces.md), container Docker/Colima (`aukai-runtime`) com volume persistente (`aukai-data`) ou workspace local (`aukai-core`) no Antigravity Desktop/CLI.
+- **Executar em modo terminal ou servidor ACP:** roda via workspace local (`aukai-core`), terminal em container (`aukai-runtime`) ou servidor local HTTP + WebSocket ACP (`127.0.0.1:47821`) atendendo múltiplas sessões simultâneas de [interfaces clientes](interfaces.md).
 
 ---
 
 ## O que o Aukai Não Faz (Limites Atuais)
 
 - **Não armazena informações confidenciais:** senhas, tokens de acesso, chaves de API, chaves privadas e segredos equivalentes **nunca** são gravados em `soul.md`, `memory.md` ou `memory/*.md`.
-- **Não intercepta nem armazena credenciais OAuth:** a autenticação (`agy login --no-browser`) ocorre diretamente no processo oficial do `agy` dentro do terminal dedicado — o app macOS nunca lê, captura ou faz proxy de tokens.
-- **Não usa Antigravity SDK:** opera exclusivamente como wrap declarativo nativo sobre o Antigravity CLI/Desktop.
+- **Não intercepta nem armazena credenciais OAuth:** a autenticação (`agy login --no-browser` / `agy login --status`) ocorre exclusivamente pelo binário oficial do `agy` — nem o servidor ACP nem as interfaces clientes leem, armazenam ou registram tokens.
+- **Não usa Antigravity SDK:** opera exclusivamente sobre o Antigravity CLI (`agy` / `agy acp`) e Antigravity Desktop.
 - **Não utiliza bancos de dados externos, vector stores ou nuvem própria:** toda persistência é local em arquivos `.md`.
-- **Não expõe portas web ou API HTTP:** o container funciona estritamente via terminal, sem abrir portas de rede.
-- **Não possui interface gráfica de chat própria nem acesso remoto na `v1.0.0`:** o `Aukai.app` abre um terminal PTY nativo dedicado conectado ao container; evoluções de interface/ACP ficam para versões futuras.
+- **Não expõe portas públicas na internet:** o modo terminal não abre portas, e o modo servidor ACP vincula-se estritamente a `127.0.0.1` no host (com acesso remoto privado apenas via rede privada opcional como Tailscale).
 - **Não é multiusuário** nem sincroniza automaticamente entre máquinas diferentes.
 
 ---
