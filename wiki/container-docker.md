@@ -34,6 +34,20 @@ Abra o link exibido no navegador, conclua o login Google e cole o código de aut
 docker compose run --rm aukai
 ```
 
+### 4. (Opcional) Iniciar em Modo Servidor ACP (para Interfaces Clientes)
+
+Para conectar uma interface nativa (como o cliente Windows em WinUI 3) ao container sem usar terminal PTY:
+
+```bash
+# Sobe o servidor HTTP + WebSocket ACP preso exclusivamente em 127.0.0.1:47821
+docker compose -f docker-compose.yml -f docker-compose.server.yml up -d --build
+
+# Confirma saúde e status oficial de login (agy login --status)
+curl http://127.0.0.1:47821/health
+```
+
+> Detalhes dos endpoints e do protocolo JSON-RPC 2.0 estão documentados em **[Comunicação ACP](comunicacao-acp.md)**.
+
 > Se você utiliza o binário standalone `docker-compose` instalado via Homebrew, substitua `docker compose` por `docker-compose` nos comandos acima.
 
 ---
