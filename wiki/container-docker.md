@@ -49,7 +49,7 @@ docker compose run --rm aukai
 docker compose build --no-cache
 
 # Backup dos arquivos do assistente para o diretório atual
-docker run --rm -v aukai-data:/home/aukai:ro -v "$PWD":/backup debian:bookworm-slim \
+docker run --rm -v aukai_aukai-data:/home/aukai:ro -v "$PWD":/backup debian:bookworm-slim \
   tar czf /backup/aukai-backup.tar.gz -C /home/aukai assistant
 ```
 
