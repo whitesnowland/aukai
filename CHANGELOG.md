@@ -6,8 +6,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e es
 
 ## [Unreleased]
 
+### Added
+- Documentação completa da comunicação ACP em [`wiki/comunicacao-acp.md`](wiki/comunicacao-acp.md) cobrindo endpoints HTTP (`/health`, `/auth/login/*`), transporte WebSocket JSON-RPC 2.0 sobre `agy acp --stdio`, streaming `session/update` e isolamento local em `127.0.0.1`.
+
 ### Changed
+- Atualização de `README.md` e `wiki/` (`Home.md`, `como-funciona.md`, `interfaces.md`, `container-docker.md`, `capacidades-e-limites.md`) refletindo as versões atuais do ecossistema (`aukai-core v0.1.0`, `aukai-runtime 0.3.0` com modo servidor ACP, `aukai-windows 0.2.0` em WinUI 3 e `aukai-macos v1.0.0`).
 - Migração para arquitetura **multi-repo**: este repositório (`whitesnowland/aukai`) passa a atuar exclusivamente como hub centralizador de documentação (`README.md`, `wiki/`), governança (**Stoat Framework `v2.0.0`** em `docs/`, incluindo `docs/guides/` e `docs/templates/`) e histórico de releases, extraindo o código para os repositórios independentes `aukai-core`, `aukai-runtime` e `aukai-macos`.
+
+### Fixed
+- Correção do nome do volume no comando de backup em [`wiki/container-docker.md`](wiki/container-docker.md) (`aukai-data` → `aukai_aukai-data`).
 - Substituição da página específica de macOS na wiki por [`wiki/interfaces.md`](wiki/interfaces.md), definindo um contrato agnóstico e modular comum a todas as interfaces clientes do Aukai.
 
 ### Added
