@@ -12,8 +12,8 @@ O projeto **Aukai** é organizado em repositórios independentes para permitir a
 | :--- | :--- | :--- |
 | **[`aukai`](https://github.com/whitesnowland/aukai)** *(este repo)* | `docs` | Hub do projeto: documentação central (`wiki/`), governança (**Stoat Framework `v2.0.0`** em `docs/`), roadmap e links de releases. |
 | **[`aukai-core`](https://github.com/whitesnowland/aukai-core)** | `v0.1.0` | Núcleo agnóstico do assistente (`AGENTS.md`, `soul.md`, `memory.md`, `memory/`, `init-assistant.sh` e testes). Funciona localmente sem container. |
-| **[`aukai-runtime`](https://github.com/whitesnowland/aukai-runtime)** | `0.3.0` *(em branch local)* | Ambiente de execução isolado em container Docker (Linux/VPS, Windows/WSL2, macOS) com volume persistente `aukai_aukai-data`, modo terminal, servidor local **ACP** (`127.0.0.1:47821`) e overlay opcional de Sidecar Tailscale. Consome `aukai-core` via `ARG AUKAI_CORE_REF`. |
-| **`aukai-windows`** *(em desenvolvimento local)* | `0.2.0` | Cliente nativo Windows 10/11 (`Aukai.exe` em **WinUI 3 + .NET 8 + Windows App SDK 1.7**) conectado ao runtime via ACP, pronto para empacotamento MSIX. |
+| **[`aukai-runtime`](https://github.com/whitesnowland/aukai-runtime)** | `v0.3.0` | Ambiente de execução isolado em container Docker (Linux/VPS, Windows/WSL2, macOS) com volume persistente `aukai_aukai-data`, modo terminal, servidor local **ACP** (`127.0.0.1:47821`), execução autônoma (`--dangerously-skip-permissions`) e overlay opcional de Sidecar Tailscale. Consome `aukai-core` via `ARG AUKAI_CORE_REF`. |
+| **[`aukai-windows`](https://github.com/whitesnowland/aukai-windows)** | `v0.2.0` | Cliente nativo Windows 10/11 (`Aukai.exe` em **WinUI 3 + .NET 8 + Windows App SDK 1.7**) conectado ao runtime via ACP, pronto para empacotamento MSIX. |
 | **[`aukai-macos`](https://github.com/whitesnowland/aukai-macos)** *(em construção)* | `v1.0.0` | Cliente nativo macOS (`Aukai.app` em Swift + SwiftUI + SwiftTerm), em preparação para alinhamento ao contrato ACP. |
 
 ---
