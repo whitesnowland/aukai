@@ -10,6 +10,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e es
 - Documentação completa da comunicação ACP em [`wiki/comunicacao-acp.md`](wiki/comunicacao-acp.md) cobrindo endpoints HTTP (`/health`, `/auth/login/*`), transporte WebSocket JSON-RPC 2.0 sobre `agy acp --stdio`, streaming `session/update` e isolamento local em `127.0.0.1`.
 
 ### Changed
+- Atualização de `README.md` e `wiki/interfaces.md` para refletir `aukai-windows v0.3.1` (correção do fluxo entre **Reiniciar computador** e **Criar novo assistente** no Desktop Onboarding).
 - Atualização de `README.md` e `wiki/interfaces.md` para refletir `aukai-windows v0.3.0` com fluxo de **Desktop Onboarding** (verificação local sem conexão automática e instalação guiada de WSL e Docker Desktop).
 - Atualização de `README.md` e `wiki/` (`Home.md`, `como-funciona.md`, `interfaces.md`, `container-docker.md`, `capacidades-e-limites.md`) refletindo as versões atuais do ecossistema (`aukai-core v0.1.0`, `aukai-runtime v0.3.0` com servidor ACP e modo YOLO, `aukai-windows v0.2.0` em WinUI 3 e `aukai-macos v1.0.0`).
 - Migração para arquitetura **multi-repo**: este repositório (`whitesnowland/aukai`) passa a atuar exclusivamente como hub centralizador de documentação (`README.md`, `wiki/`), governança (**Stoat Framework `v2.0.0`** em `docs/`, incluindo `docs/guides/` e `docs/templates/`) e histórico de releases, extraindo o código para os repositórios independentes `aukai-core`, `aukai-runtime` e `aukai-macos`.
