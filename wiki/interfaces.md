@@ -46,7 +46,7 @@ Cada plataforma mantém seu próprio repositório dedicado para evoluir de forma
 
 | Interface | Repositório / Pasta | Versão / Status |
 | :--- | :--- | :--- |
-| **Windows Nativo (`Aukai.exe`)** | [`whitesnowland/aukai-windows`](https://github.com/whitesnowland/aukai-windows) | `v0.4.0` *(WinUI 3 + .NET 8 + Windows App SDK 1.7, onboarding guiado WSL/Docker, conversa contínua ACP, pronto para MSIX/Store)* |
+| **Windows Nativo (`Aukai.exe`)** | [`whitesnowland/aukai-windows`](https://github.com/whitesnowland/aukai-windows) | `v0.5.0` *(WinUI 3 + .NET 8 + Windows App SDK 1.7, onboarding guiado WSL/Docker, conversa contínua ACP e renderização completa de Markdown com tabelas, syntax highlighting e links seguros, pronto para MSIX/Store)* |
 | **macOS Nativo (`Aukai.app`)** | [`whitesnowland/aukai-macos`](https://github.com/whitesnowland/aukai-macos) | `1.0.0` *(base Swift + SwiftUI + SwiftTerm; evolução ACP em preparação)* |
 | **Futuras interfaces (Web, iOS, Android, etc.)** | `whitesnowland/aukai-*` | Planejado *(mesmo contrato modular sobre `aukai-runtime`)* |
 

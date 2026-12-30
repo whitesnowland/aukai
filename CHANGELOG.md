@@ -10,6 +10,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e es
 - Documentação completa da comunicação ACP em [`wiki/comunicacao-acp.md`](wiki/comunicacao-acp.md) cobrindo endpoints HTTP (`/health`, `/auth/login/*`), transporte WebSocket JSON-RPC 2.0 sobre `agy acp --stdio`, streaming `session/update` e isolamento local em `127.0.0.1`.
 
 ### Changed
+- Atualização de `README.md` e `wiki/interfaces.md` para refletir `aukai-windows v0.5.0` (renderização completa de texto base Markdown no chat com tabelas responsivas, destaque de sintaxe, botão **Copiar** e links seguros).
 - Atualização de `README.md` e `wiki/interfaces.md` para refletir `aukai-windows v0.4.0` (reconexão automática, retomada silenciosa da última conversa ACP e paginação sob demanda em lotes de 10 mensagens).
 - Atualização de `README.md` e `wiki/interfaces.md` para refletir `aukai-windows v0.3.2` (correção da renderização do avatar circular `a_` no cabeçalho WinUI 3).
 - Atualização de `README.md` e `wiki/interfaces.md` para refletir `aukai-windows v0.3.1` (correção do fluxo entre **Reiniciar computador** e **Criar novo assistente** no Desktop Onboarding).
