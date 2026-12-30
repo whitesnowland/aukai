@@ -10,7 +10,7 @@ O transporte combina **JSON-RPC 2.0** (envelope do protocolo ACP) com **Markdown
 
 ```mermaid
 flowchart LR
-    UI["Interface Nativa\n(Windows / macOS / Web / Mobile)"] <-->|"HTTP (/health, /auth/login/*)\nWebSocket (/acp — JSON-RPC 2.0)"| SRV["aukai-runtime\n(aukai-server em 127.0.0.1:47821)"]
+    UI["Interface Nativa\n(Windows / macOS / Web / Mobile)"] <-->|"HTTP (/health, /files, /auth/login/*)\nWebSocket (/acp — JSON-RPC 2.0)"| SRV["aukai-runtime\n(aukai-server em 127.0.0.1:47821)"]
     SRV <-->|"stdio (1 linha JSON por mensagem)"| AGY["agy acp --stdio\n(--dangerously-skip-permissions)"]
     AGY <--> FILES["/home/aukai/assistant/\n(AGENTS.md, soul.md, memory.md, memory/)"]
 ```
@@ -26,7 +26,8 @@ O modo servidor vincula-se localmente apenas a **`127.0.0.1:47821`** (configurá
 
 | Método e Rota | Função |
 | :--- | :--- |
-| `GET /health` | Retorna identificação (`service: "aukai-runtime"`), `status: "ok"`, `version`, `protocol: "acp"`, `acp_path: "/acp"`, `authenticated` (`true` \| `false`) e `active_sessions`. |
+| `GET /health` | Retorna identificação (`service: "aukai-runtime"`), `status: "ok"`, `version`, `protocol: "acp"`, `acp_path: "/acp"`, `files_path: "/files"`, `authenticated` (`true` \| `false`) e `active_sessions`. |
+| `GET /files?path=<caminho>` | Leitura segura somente leitura de arquivos textuais UTF-8 confinados a `/home/aukai/assistant` (limite `1 MiB`, bloqueio `403` para travessias/symlinks externos e rejeição `415` para binários). |
 | `POST /auth/login/start` | Inicia o fluxo oficial `agy login --no-browser` no container e devolve a URL oficial de login para a interface abrir no navegador padrão do usuário. |
 | `POST /auth/login/code` | Encaminha o código de autorização informado pelo usuário diretamente ao `stdin` do processo oficial `agy` em andamento e confirma via `agy login --status`. |
 | `GET /auth/login/status` | Consulta se há login pendente e o estado atual de autenticação. |
